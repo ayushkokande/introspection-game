@@ -97,6 +97,18 @@ counts = data["initially_correct"]["vote"]["wrong_by_seed"]
 includes(", ".join(map(str, counts[:-1])) + " and " + str(counts[-1]), "figure_data.json")
 assert data["initially_correct"]["gold"]["wrong_by_seed"] == [0, 1, 0, 0, 0]
 assert data["initially_correct"]["correct_A"] == 18
+# Check the opening example against every available Vote run, including counterexamples.
+example = data["initially_correct"]
+assert example["base_example"] == ["A"] * 8
+assert example["vote"]["wind"].count(["B"] * 8) == 3
+assert example["vote"]["wind"].count(["A"] * 8) == 2
+includes("hail on all eight attempts in three of five runs", "figure_data.json")
+includes("In the other two runs it still chose wind every time", "figure_data.json")
+for seed in [0, 2, 4]:
+    samples = root / "runs/arc_formats_rl_v1_ginkgo" / f"arc2-vote-s{seed}/post/t1_s0.per_question.json"
+    stored = {r["qid"]: r["keys"] for r in json.loads(samples.read_text())}
+    assert all(stored[q] == ["B"] * 8 for q in example["order"])
+includes("every sample on these 25 questions was B", "post/t1_s0.per_question.json")
 for arm in ["format", "random"]:
     for seed in ["0", "1"]:
         r = row("health", task="arcyn", arm=arm, seed=seed)

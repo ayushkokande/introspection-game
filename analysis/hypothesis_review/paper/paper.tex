@@ -13,52 +13,49 @@
 \rhead{Course project}
 
 \begin{abstract}
-Can a language model learn to answer science questions by rewarding the answers it gives most often?
-We test three ways of asking the same science questions from the AI2 Reasoning Challenge (ARC).
-Before training, stronger agreement among eight samples generally predicts a correct vote.
-For 32 training updates, we reward each answer that matches its group's winning vote.
-On 294 questions, Qwen2.5-1.5B-Instruct loses 16.2 percentage points of greedy accuracy on yes/no verification and 17.8 points on the two-choice task.
-Both losses hold across five training seeds.
-On two-choice questions, all eight samples give the same wrong answer 44.2\% of the time after vote training, compared with 6.2\% after training against the answer key.
-Four-choice outcomes vary widely across seeds.
-The clearest warning comes from the binary tasks, where the model can raise its reward simply by repeating one answer across unrelated questions.
+Does rewarding a language model for agreeing with its own answers improve accuracy?
+We compared three formats of the same science questions from the AI2 Reasoning Challenge (ARC).
+We trained Qwen2.5-1.5B-Instruct for 32 updates, rewarding answers that matched the most frequent choice among eight samples.
+We reanalyzed 294 questions from the original evaluation.
+Mean greedy accuracy was 16.2 percentage points lower than the starting model's on yes/no verification and 17.8 points lower on two-choice questions.
+The starting model scored higher in all five runs of each binary task.
+Four-choice results varied across runs.
+In a separate two-choice analysis with one decoding seed, all eight samples agreed on a wrong answer on 44.2\% of questions after vote training.
+The corresponding rate after training with the answer key was 6.2\%.
+These comparisons cover one trained model size and one training schedule.
 \end{abstract}
 
 \section{Introduction}
 
 Which is \emph{not} a form of precipitation, wind or hail?
-Before training, a language model chose wind on all eight attempts.
-After training to agree with its own most frequent answer, it chose hail on all eight attempts.
-A look at the rest of the test set explains the reversal.
-When asked for a single answer, that trained model picked B, the second option, on every question.
+The starting model chose wind on all eight attempts.
+After training with the vote reward, the model chose hail on all eight attempts in three of five runs.
+In the other two runs it still chose wind every time.
+In one run that switched to hail, the model also picked B on every question in the single-answer evaluation.
 
-Agreement has a practical appeal as a source of feedback.
-A model can sample several answers to a new question, count the votes and use the winner as a target.
-No one needs to supply an answer key for that update.
-But the model can earn a perfect score this way without reading the question.
-It need only give the same answer every time.
+This example illustrates a limitation of the reward.
+A model can sample several answers to a question, count the votes and use the winner as a target without consulting an answer key.
+On a two-choice test, always answering B earns the same vote reward as always answering correctly.
+The reward alone cannot distinguish them.
 
-How often does a trained model actually do this?
-We study the Challenge split of ARC \citep{clark2018}.
+We ask what happened in practice on the Challenge split of ARC \citep{clark2018}.
 We keep the underlying science question fixed and vary what the model sees.
 It can choose among four answers, choose between two, or check a proposed answer.
 The last two tasks both have binary outputs, but only one shows the competing answer.
-This design lets us ask whether a small set of possible answers makes it particularly easy for training to reward repetition.
 
-Our starting hypothesis was that agreement would make a useful reward wherever it already helped identify correct answers.
-We first measure how well it does that in three sizes of the same model family.
-We then train the middle size with rewards based either on the vote or on the correct answer.
-The key question is whether rewarding the winners makes a single answer on a new question more likely to be right.
+Our original question was whether the models whose votes best identify correct answers would benefit most from training on those votes.
+We measured how well agreement predicted correct votes at three model sizes but trained only the middle size.
+That leaves the comparison across sizes open.
+Here we compare the trained model with its starting point and with a model trained on the same prompts using the answer key.
 
-On both binary tasks, every vote-trained model does worse than the starting model.
-The four-choice runs are less predictable.
-Some end up repeating one letter while others remain close to their starting accuracy.
-The number of options alone cannot tell us which outcome to expect.
+On both binary tasks, the vote-trained runs scored lower than both references under the standard scoring rule.
+Four-choice results varied more.
+We expected at least four of five runs to use their most frequent letter on fewer than 60\% of questions.
+Only two did.
 
-The loss matters even to a user who checks for disagreement.
-Suppose the user accepts a unanimous answer and sends disputed questions to a human reviewer.
-After vote training, that rule would miss 98.5\% of the wrong two-choice votes.
-We examine those mistakes directly, including cases like wind and hail where the starting model had been right every time.
+We chose the wind and hail example after inspecting the results.
+To see how common such mistakes were, we first count unanimous errors across the full two-choice follow-up set.
+We then look separately at the questions the starting model answered correctly eight times.
 
 \clearpage
 \section{What can agreement tell us?}
@@ -78,12 +75,11 @@ A high score on this test still tells us little about the probability that a una
 
 \paragraph{Teaching the model.}
 Test-time reinforcement learning uses majority votes as rewards and reports gains on mathematical reasoning tasks \citep{zuo2025}.
-Our training questions are separate from the questions on which we score the final model.
-We ask how well the resulting policy generalizes to other questions with the same answer format.
+Here we optimize on ARC training prompts and evaluate on separate test questions.
+We compare the saved outcomes under two reward rules within each format.
 Increasing a proxy reward can hurt the outcome it was meant to represent \citep{gao2022}.
 In closely related work, \citet{ding2026} studies how sharing parameters across problems can drive a policy toward one answer.
-Our experiment measures this behavior across matched prompts.
-It cannot identify which changes inside the model produced it.
+We measure how often one answer dominates across questions, leaving the mechanism open.
 
 \section{Experimental design}
 \subsection{One science question, three ways to answer}
@@ -148,7 +144,7 @@ The area under the receiver operating characteristic curve (AUROC) is the probab
 Chance ranking scores 0.5.
 We use the realized winner for this measurement.
 
-Our primary outcome is \emph{greedy accuracy}.
+Our main follow-up measure is \emph{greedy accuracy}.
 We generate one answer per question by always taking the most likely next token.
 We also record the \emph{top answer share}, the fraction of all questions that receive the most frequent readable greedy answer.
 This distinguishes repetition across questions from agreement within one question.
@@ -191,15 +187,16 @@ For the 294-question analyses we resample seed rows and question columns indepen
 We report the central 95\% of 2,000 such bootstrap differences.
 The starting model's answers stay fixed across training seeds.
 We also check paired $t$ intervals across seeds with questions fixed.
-Five runs give limited information about rare training outcomes.
+With five runs, these intervals are sensitive to individual seeds.
+They do not account for our choice of analyses after seeing the original results.
 
 \clearpage
 \section{Does agreement identify correct answers before training?}
 
-For the 1.5B model, agreement ranks correct votes above incorrect ones more often than chance in each format (Table~\ref{tab:ranking}).
-The scores are close.
-Moving from four choices to verification changes AUROC by $-0.014$, with a 95\% interval of $[-0.074,0.047]$ from resampling questions.
-The starting model therefore offers little reason to expect a large difference between these formats on the basis of this score alone.
+For the 1.5B model, mean AUROC ranged from 0.649 to 0.664 across formats (Table~\ref{tab:ranking}).
+The verification score was $0.014$ lower than the four-choice score.
+The 95\% interval for that difference was $[-0.074,0.047]$ when we resampled questions.
+It allows either ordering of the formats.
 
 \begin{table}[h]
 \caption{Agreement as a predictor of a correct vote before training. Entries average five sampling seeds on the original 295 questions. The last column compares verification with four choices using unrounded values.}
@@ -216,8 +213,8 @@ Qwen2.5 & Four choices & Two choices & Verification & Difference\\
 \end{tabular*}
 \end{table}
 
-The smallest and largest models give opposite answers to the question of which format ranks errors better.
-One clue comes from what the scorer can read.
+The verification score exceeds the four-choice score at 0.5B and falls below it at 3B.
+The scorer also reads very different fractions of the models' outputs.
 On verification it recovers a boxed answer from just 25.5\% of the smallest model's samples, compared with 97.7\% for the largest.
 When a whole group is unreadable, it gets the lowest possible agreement score and an incorrect vote.
 Recognizing that failure can raise AUROC even if the score does little to distinguish right from wrong among well-formed answers.
@@ -225,17 +222,15 @@ Recognizing that failure can raise AUROC even if the score does little to distin
 We therefore rescore the same texts, accepting an explicit final answer when the box is absent.
 On the 294-question set, the change in the verification advantage from 0.5B to 3B is $-0.138$ under boxed scoring, with interval $[-0.250,-0.029]$.
 The alternative rule gives $-0.044$ with interval $[-0.140,0.052]$.
-We cannot reliably order the formats by model size from this comparison.
+The result depends on how we read the answers.
+These measurements do not test how the other sizes respond to training.
 
 \section{What happens when we reward agreement?}
 \subsection{Accuracy falls on both binary tasks}
 
-All five vote-trained models score below the starting model on both binary tasks.
-Table~\ref{tab:loss} shows how far they fall.
-Training against the correct answer wins every paired comparison with \textsc{Vote}.
-The two references answer separate questions.
-\textsc{Base} tells us whether training helped at all.
-\textsc{Gold} tells us what the same training procedure achieved when it could check the answer.
+On the 294 retained questions, every \textsc{Vote} run scored below \textsc{Base} and its paired \textsc{Gold} run under boxed scoring (Table~\ref{tab:loss}).
+The gap from \textsc{Base} measures the change from the starting model.
+The gap from \textsc{Gold} compares the two rewards with the training schedule fixed.
 
 \begin{table}[h]
 \caption{Greedy accuracy on 294 questions. The first three columns are percentages. Differences are percentage points with 95\% intervals resampling seeds and questions together. Positive differences favor the named reference over \textsc{Vote}.}
@@ -264,7 +259,7 @@ We also expected the most frequent answer to stay below 60\% in at least four of
 These predictions concern the original 295 questions.
 
 \clearpage
-\subsection{Four choices leave more room for different outcomes}
+\subsection{Four-choice results varied across training seeds}
 
 \begin{figure}[h]
 \centering
@@ -282,9 +277,9 @@ Across training seeds the interval widens to $[-1.9,54.3]$.
 All five verification runs met the predicted collapse threshold under \textsc{Vote}.
 Four two-choice and two four-choice runs also collapsed.
 Only two four-choice runs kept their top answer below 60\%, falling short of the original prediction.
-None of the 15 \textsc{Gold} runs collapsed.
+None of the 15 \textsc{Gold} runs reached the cutoff at the final update.
 
-\subsection{The change is visible during training}
+\subsection{Verification reward and development accuracy}
 
 \begin{figure}[h]
 \centering
@@ -295,7 +290,7 @@ None of the 15 \textsc{Gold} runs collapsed.
 
 Under \textsc{Vote}, mean training agreement rose from 78.2\% in the first window to 98.2\% in the last.
 Development accuracy fell from 70.5\% before training to 50.7\% at the end.
-The direction held in every seed.
+All five runs showed both changes.
 On the original test set one run always answered yes and three always answered no.
 
 Only 7.7\% of groups in the last window gave different rewards to different answers, down from 68.6\% in the first.
@@ -303,20 +298,19 @@ In the remaining groups the reward gave no preference to any completion.
 The KL penalty and optimizer momentum could still move the weights.
 
 \clearpage
-\section{Which errors would a disagreement check miss?}
+\section{Unanimous errors in the two-choice samples}
 
-We sample eight answers per two-choice question from each trained model and from \textsc{Base} using a single decoding seed.
-We count the starting model's samples once.
-We focus on two-choice because it has all five paired runs and exhibits a consistent loss in greedy accuracy.
-Only two vote-trained verification runs have the additional samples.
+The saved two-choice results include eight samples per question for each of five training seeds per reward and one set of samples for \textsc{Base}.
+All use the same decoding seed.
+Only two vote-trained verification runs have these additional samples, so we focus here on two-choice.
 
-Imagine accepting an answer automatically whenever all eight samples agree.
-How often would this rule accept a wrong answer?
-We count a failure when every sample gives the same readable answer and that answer is wrong.
-We divide by all 294 questions, including those the rule would send for review.
+We count a unanimous error when all eight samples give the same readable answer and that answer is wrong.
+Our denominator includes all 294 questions.
+A policy that gives more unanimous answers has more opportunities to make a unanimous error.
+We therefore also report the error rate within the unanimous votes.
 
 \begin{table}[h]
-\caption{Consequences of accepting unanimous two-choice answers. All entries are percentages. We calculate each rate within a run before averaging. The last column counts the fraction of wrong votes that a disagreement check would miss.}
+\caption{Two-choice results for one decoding seed. We calculate percentages within each run before averaging. The first two rates use all questions. The last two use unanimous votes and wrong votes, respectively.}
 \label{tab:unanimity}
 \centering
 \small
@@ -331,10 +325,12 @@ Vote & 98.9 & 44.2 & 44.7 & 98.5\\
 \end{tabular*}
 \end{table}
 
-The excess of unanimous mistakes under \textsc{Vote} relative to \textsc{Gold} is 38.0 points, with a 95\% interval of $[26.5,49.3]$.
-All five paired differences are positive.
-Accepting more answers creates more opportunities for mistakes, but the error rate among accepted answers also rises from 7.5\% to 44.7\%.
-A disagreement check would miss 98.5\% of the wrong votes under \textsc{Vote}.
+Unanimous errors were 38.0 points more frequent under \textsc{Vote} than under \textsc{Gold}, with a 95\% interval of $[26.5,49.3]$.
+All five paired differences were positive.
+Among unanimous votes, 44.7\% were wrong under \textsc{Vote} and 7.5\% under \textsc{Gold}.
+The sets of questions with unanimous answers differ across policies.
+The interval reflects variation across training runs and questions.
+It cannot capture how much the result would change with a different decoding seed.
 
 \subsection{When a correct vote turns into a unanimous mistake}
 
@@ -348,19 +344,18 @@ A disagreement check would miss 98.5\% of the wrong votes under \textsc{Vote}.
 In an exploratory check, we followed the questions that started with unanimous correct answers.
 Of these 25, the five \textsc{Vote} runs switched 18, 6, 18, 3 and 18 respectively to unanimous errors.
 Under \textsc{Gold}, only one run made such a reversal, on a single question.
-Figure~\ref{fig:reversals} shows why the same count recurs.
-In three runs the model always chose B, so it missed exactly the 18 questions keyed A.
-The small selected subset illustrates how a blanket preference can overturn an initially correct vote.
-Table~\ref{tab:unanimity} gives the rate across the full set.
+In three runs, every sample on these 25 questions was B (Figure~\ref{fig:reversals}).
+Those runs missed the same 18 questions with key A.
+We selected this subset using a single set of starting answers, so it cannot tell us how often a new draw would reverse an initially correct vote.
 
 Near-unanimity also leaves few distinct scores for ranking questions.
 The change in two-choice AUROC from \textsc{Base} to \textsc{Vote} is $-0.076$ with interval $[-0.184,0.031]$.
-The increase in unanimous mistakes is clear, while the change in ranking remains uncertain.
+This interval includes zero, so the direction of the ranking change remains uncertain.
 
 \clearpage
-\section{What explains the gap?}
+\section{Scoring sensitivity and exploratory controls}
 
-\subsection{Does the model just learn to put the answer in a box?}
+\subsection{Which answers improved with labeled training?}
 
 A correct answer earns no credit if the scorer cannot read it.
 This gives \textsc{Gold} an incentive to produce a recognizable final answer even when the underlying reasoning is already sound.
@@ -370,14 +365,13 @@ We separated those questions from the rest and summed the change in correctness 
 The initially unreadable answers account for 10.54 of the 12.04 percentage points gained by \textsc{Gold} over \textsc{Base}.
 The remaining questions contribute 1.50 points with interval $[-2.52,5.38]$.
 The first group starts at zero by definition and has more room to improve.
-These results locate the gains but cannot establish how much reasoning improved.
-Scoring the responses by hand without showing the reviewer which model wrote them would help separate a missing box from a scientific error.
+The saved scores cannot tell us whether the model reasoned better, learned to format its answers, or both.
 
 Repeated boxes create a different ambiguity.
 One verification run trained with \textsc{Gold} produced 109 responses with multiple boxes.
 None contained conflicting readable yes/no answers.
 Rejecting all such responses reduces the verification advantage over \textsc{Vote} to 16.4 points and gives a seed interval of $[-0.8,33.6]$.
-The interval now includes zero even though the repeated answers agree.
+This stricter rule leaves the direction of the gap uncertain.
 
 \subsection{Readability, random rewards and partial labels}
 
@@ -385,7 +379,7 @@ We tried rewarding any readable answer on verification.
 On the original 295 questions, the most frequent answer accounted for 52.5\% of predictions in one run and 88.5\% in the other.
 Two controls with random binary rewards reached 55.6\% and 41.0\%.
 In the latter run, 31.5\% of answers were unreadable.
-A low top share can thus reflect failed extraction as well as a willingness to use both answers.
+Unreadable answers also lower the share attributed to the most frequent answer.
 With only two seeds per control, we cannot isolate the effect of rewarding agreement from the pressure to produce readable outputs.
 
 We also tested whether a few labels per batch would help on four-choice questions.
@@ -393,29 +387,27 @@ The first four of the 16 shuffled prompts used the answer key and the rest used 
 Mean accuracy was 45.4\%, compared with 45.6\% for \textsc{Vote}.
 The paired difference was $-0.1$ points before rounding the two means, with a seed interval of $[-5.2,5.0]$.
 Three of five runs still crossed the 90\% threshold.
-This particular allocation failed to prevent collapse.
-It leaves open whether choosing which questions to label would help.
+The results leave open whether another labeling rule would change the outcome.
 
-\section{Discussion and conclusion}
+\section{Limitations and conclusion}
 
-On the two-choice task, always answering B earns exactly the same vote reward as always choosing the correct answer.
-Both agree with themselves on every question.
-Tracking which answers recur across \emph{different} questions exposed a failure that a rising training score concealed.
-
-One measurement choice also matters for replication.
-The code that sampled answers for agreement and the code that evaluated training sometimes returned different greedy answers to the same question.
+\paragraph{What we measured.}
+The training evaluator and the separate sampling code sometimes produced different greedy answers to the same question.
 We use the training evaluator for both sides of Table~\ref{tab:loss}.
 In the separate sampling pipeline the two-choice \textsc{Gold} advantage over \textsc{Vote} was 29.7 points, close to the 29.9 points reported here.
+Both evaluations use questions we had already inspected.
 
-The evidence covers one trained model size, one distractor draw and a short training schedule.
-Neither the initial AUROC measurements nor the four-choice results establish when another model will benefit.
-The most direct follow-up is to finish the three missing verification runs that reward readability alone.
-If those runs also converge on one answer, a mechanism specific to voting becomes harder to defend.
-Training the smaller and larger models under the same conditions would then test whether initial error detection predicts the cost of using the vote.
+\paragraph{What remains open.}
+The model saw different information in each format, and we drew only one distractor per question.
+We cannot attribute the differences between formats to the number of choices.
+Completing the readability-only controls would help test whether rewarding a recognizable answer is enough to produce the repetition seen in verification.
+New decoding seeds would test how often the unanimous errors recur.
+Testing the proposed link between initial agreement and training outcomes across sizes requires training the other models.
 
-For the two binary ARC tasks studied here, the starting model was more accurate than every vote-trained model.
-In the wind and hail example, asking seven more times gave the same wrong answer.
-A check on the answer key would have caught what repeated sampling missed.
+\paragraph{Conclusion.}
+After 32 updates, each vote-trained run of Qwen2.5-1.5B-Instruct scored below the starting model on its binary ARC task.
+With one decoding seed, the eight samples agreed on a wrong answer on 44.2\% of two-choice questions under \textsc{Vote}.
+Why a particular run came to favor one answer remains unresolved.
 
 \clearpage
 \section*{Reproducibility statement}

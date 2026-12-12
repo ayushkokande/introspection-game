@@ -158,6 +158,18 @@
       "18, 6, 18, 3 and 18"
     ],
     [
+      "figure_data.json",
+      "hail on all eight attempts in three of five runs"
+    ],
+    [
+      "figure_data.json",
+      "In the other two runs it still chose wind every time"
+    ],
+    [
+      "post/t1_s0.per_question.json",
+      "every sample on these 25 questions was B"
+    ],
+    [
       "health.csv",
       "52.5\\%"
     ],

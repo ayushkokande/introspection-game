@@ -1,6 +1,6 @@
 {
-  "sentences": 250,
-  "median_words": 12.5,
+  "sentences": 240,
+  "median_words": 12.0,
   "max_words": 27,
   "over_27": [],
   "terms": {
@@ -10,17 +10,17 @@
       "expanded_here": true
     },
     "AUROC": {
-      "line": 147,
+      "line": 143,
       "section": "Experimental design",
       "expanded_here": true
     },
     "GRPO": {
-      "line": 172,
+      "line": 168,
       "section": "Experimental design",
       "expanded_here": true
     },
     "KL": {
-      "line": 175,
+      "line": 171,
       "section": "Experimental design",
       "expanded_here": true
     }
@@ -32,19 +32,19 @@
       3
     ],
     [
-      "the number of",
+      "the starting model",
       2
     ],
     [
-      "a correct answer",
+      "four-choice results varied",
       2
     ],
     [
-      "we use the",
+      "the last two",
       2
     ],
     [
-      "the last column",
+      "we expected at",
       2
     ]
   ]
