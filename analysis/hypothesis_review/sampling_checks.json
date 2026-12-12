@@ -1,0 +1,6 @@
+{
+  "reader_dev_cells": 12,
+  "base_arc4_sample_bytes_identical": true,
+  "complete_scoring_passes": 162,
+  "nonfinite_auc_paths": []
+}
