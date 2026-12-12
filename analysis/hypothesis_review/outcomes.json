@@ -1,0 +1,16 @@
+{
+  "H1": "held",
+  "verification_10pp": true,
+  "H2": "held",
+  "H3": "held",
+  "H4": "inconclusive",
+  "gpu_hours": 0,
+  "remaining_gpu_hours": "not found",
+  "inputs": {
+    "greedy.csv": "61a2bde1a69d944d4beb03e21e54ebc1e3d70759f11d17e1273ed7eae063fc07",
+    "partition.csv": "866fd91d8b23b2bce7e89f018af30054cccfb2f67a7115bb82a8aaffbee500cf",
+    "unanimity.csv": "eebe9e5fa7a45221cef1251f486e9eada3d148fa71e2b1f7b26de183858beacc",
+    "unanimity_by_seed.csv": "6204e788310ffc7ef83b868484cbf80b5786d7683b9bfbe8e7fb756c7e4200ff",
+    "scale.csv": "94748054cd47cfa13ca14c8cf9f39ba72b47357d7c5966982d283876b21fa082"
+  }
+}
