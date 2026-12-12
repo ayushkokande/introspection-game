@@ -1,0 +1,51 @@
+{
+  "sentences": 250,
+  "median_words": 12.5,
+  "max_words": 27,
+  "over_27": [],
+  "terms": {
+    "ARC": {
+      "line": 17,
+      "section": "Abstract",
+      "expanded_here": true
+    },
+    "AUROC": {
+      "line": 147,
+      "section": "Experimental design",
+      "expanded_here": true
+    },
+    "GRPO": {
+      "line": 172,
+      "section": "Experimental design",
+      "expanded_here": true
+    },
+    "KL": {
+      "line": 175,
+      "section": "Experimental design",
+      "expanded_here": true
+    }
+  },
+  "phrases": [],
+  "starts": [
+    [
+      "on the original",
+      3
+    ],
+    [
+      "the number of",
+      2
+    ],
+    [
+      "a correct answer",
+      2
+    ],
+    [
+      "we use the",
+      2
+    ],
+    [
+      "the last column",
+      2
+    ]
+  ]
+}
