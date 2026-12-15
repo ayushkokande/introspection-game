@@ -1,0 +1,29 @@
+{
+  "adapters": 55,
+  "groups": {
+    "E4": 42,
+    "E5": 10,
+    "Format": 3
+  },
+  "post_identity_matches": 42,
+  "device": "cpu",
+  "gpu_hours": 0,
+  "forward_checks": 55,
+  "example": {
+    "run": "arcyn-vote-s0",
+    "device": "cpu",
+    "batch": 1,
+    "evaluated": 1,
+    "matching_keys": 1
+  },
+  "packages": {
+    "Agreement-checkpoints.zip": {
+      "bytes": 3980293620,
+      "sha256": "80d52b9c8177cd03f076eb40373d824dbb43a59d56eaa4aba10608216804ae13"
+    },
+    "Agreement-code.zip": {
+      "bytes": 58545686,
+      "sha256": "7629f1e8267377989d90fdd006e3128203095d5a82fc33f13ad80947bb371a20"
+    }
+  }
+}
