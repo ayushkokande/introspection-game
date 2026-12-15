@@ -1,10 +1,12 @@
 # Audit of existing evidence
 
+The CSV and JSON summaries named below are in [results/](results/). See the [analysis index](README.md) for the matching scripts and follow-up results.
+
 **Scope.** The claims in [CLAIM_LEDGER.md](CLAIM_LEDGER.md) share the checks below by experiment. The verdict rates the check. A correctly measured negative result can pass a check. New sensitivity tests are separate in [RESULTS.md](RESULTS.md).
 
 ## How to read uncertainty
 
-[contrasts.csv](contrasts.csv) uses per-item differences paired by seed and question ID. The question interval resamples questions together across arms and seeds, holding the fitted models fixed. The seed interval uses the sample SD of the paired seed means and a two-sided Student t critical value with the questions fixed. Both are 95% intervals. The percentile bootstrap uses 2,000 draws, RNG seed 0 (evidence.py, inventory.json). Neither alone covers both sources. Small, bimodal seed samples make the t model fragile and very wide intervals can extend beyond feasible outcomes. No multiplicity correction. Treat secondary comparisons as descriptive. Sampling seeds are repetitions of generation. Training seeds change initialization, prompt order and draws.
+[contrasts.csv](results/contrasts.csv) uses per-item differences paired by seed and question ID. The question interval resamples questions together across arms and seeds, holding the fitted models fixed. The seed interval uses the sample SD of the paired seed means and a two-sided Student t critical value with the questions fixed. Both are 95% intervals. The percentile bootstrap uses 2,000 draws, RNG seed 0 (evidence.py, inventory.json). Neither alone covers both sources. Small, bimodal seed samples make the t model fragile and very wide intervals can extend beyond feasible outcomes. No multiplicity correction. Treat secondary comparisons as descriptive. Sampling seeds are repetitions of generation. Training seeds change initialization, prompt order and draws.
 
 ## What can be compared?
 

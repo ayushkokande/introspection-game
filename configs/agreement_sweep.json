@@ -1,0 +1,44 @@
+{
+  "status": "execution_authorized_awaiting_compute_access",
+  "models": [
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "Qwen/Qwen2.5-3B-Instruct"
+  ],
+  "tasks": [
+    "arc",
+    "yesno",
+    "trivia",
+    "gsm8k"
+  ],
+  "data": "data/review_v1",
+  "split": "eval",
+  "questions_per_task": 100,
+  "question_selection_seed": 0,
+  "shared_questions_across_models_and_temperatures": true,
+  "temperatures": [
+    0.3,
+    0.7,
+    1.0
+  ],
+  "samples_per_group": 8,
+  "sampling_seeds": [
+    0
+  ],
+  "greedy_once_per_model_and_question": true,
+  "max_new_tokens": {
+    "arc": 512,
+    "yesno": 512,
+    "trivia": 512,
+    "gsm8k": 1024
+  },
+  "sampled_outputs": 28800,
+  "greedy_outputs": 1200,
+  "total_outputs": 30000,
+  "scope": "exploratory agreement baseline; no training or judge-based open-ended evaluation",
+  "estimated_a100_gpu_hours": [
+    8,
+    14
+  ],
+  "estimate_basis": "Earlier 3\u20135 hour estimate scaled by 30000/10800; not measured on this grid."
+}

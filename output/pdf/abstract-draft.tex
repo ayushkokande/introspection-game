@@ -1,0 +1,17 @@
+\begin{abstract}
+Can a language model improve without an answer key by rewarding answers that match its own majority vote?
+Prior work reports gains in mathematical reasoning \citep{zuo2025, fang2025}.
+In our four-benchmark study, agreement among eight responses predicted correctness more reliably on math problems than on yes/no questions.
+In a pilot on StrategyQA, a model trained to agree answered ``no'' to nearly every question.
+To test whether more choices discouraged repetition, we presented the same ARC science questions as yes/no verification, two-choice and four-choice tasks.
+We trained Qwen2.5-1.5B-Instruct with GRPO, rewarding either agreement or correctness.
+Before training, agreement helped identify correct answers in all three formats.
+In every yes/no run with agreement rewards, the model repeated one answer across nearly all questions. Even with four choices, the model gave the same letter on every test question in two of five runs.
+On both binary tasks, rewarding agreement reduced accuracy in every run, while rewarding correctness improved average accuracy.
+On verification, rewarding any readable answer consistently outperformed rewarding agreement.
+After agreement training, all eight responses gave the same wrong answer on 44.2\% of two-choice questions, up from 1.0\% before training.
+We then varied how we measured and rewarded confidence.
+When we rewarded token-level self-certainty, the 1.5B model collapsed in every run. The 3B model avoided collapse but still lost accuracy.
+On TriviaQA, grouping answers by meaning increased agreement without consistently improving error detection.
+Agreement can help identify correct answers, yet rewarding it can teach a model to repeat its mistakes.
+\end{abstract}

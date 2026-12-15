@@ -1,0 +1,425 @@
+\documentclass[letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\iclrfinalcopy
+\title{When Agreement Becomes the Reward}
+\author{Ayush Kokande\\New York University\\CSCI-GA 3033-125, Fall 2026}
+\hypersetup{pdftitle={When Agreement Becomes the Reward},pdfauthor={Ayush Kokande}}
+\begin{document}
+\maketitle
+\lhead{Reinforcement Learning with Foundation Models}
+\rhead{Course project}
+
+\begin{abstract}
+Can a language model learn to answer questions by voting on its own responses? If so, could agreement among its responses serve as a reliable reward signal for reinforcement learning without an answer key? Prior work has demonstrated that reinforcement-learning with majority-vote rewards can can improve mathematical reasoning \citep{zuo2025, fang2025}. However, rewarding agreement can also encourage models to use identical answers across unrelated questions.
+On math problems, researchers have improved accuracy by rewarding answers that match the model's own majority vote \citep{zuo2025}.
+However, with fewer choices, a model can earn that reward simply by picking the same option every time.
+We hypothesized that this shortcut would be common on yes-or-no questions and rare with four choices and tested this prediction with Qwen2.5-1.5B-Instruct on questions from the AI2 Reasoning Challenge (ARC).
+For each question, we asked the model to choose between two options, choose among four, or verify a proposed answer.
+In one set of runs, we rewarded responses that matched the model's most frequent answer to each question.
+In another, we used the answer key.
+Our preliminary results show that agreement helped predict which answers were correct before training.
+When we rewarded agreement, accuracy fell in every run on both binary tasks.
+The model picked the same option on every test question in most yes-or-no runs and even in some four-choice runs.
+\emph{[Results on self-certainty across model sizes and on grouping equivalent answers in TriviaQA.]}
+\emph{[When can a model's confidence guide its own training?]}
+\end{abstract}
+
+\section{Introduction}
+
+Which of the following is \emph{not} a form of precipitation, wind or hail?
+Before training, our model chose wind eight times out of eight.
+After we trained it to agree with its own votes, three of five runs chose hail eight times out of eight.
+The other two still chose wind every time.
+For this question, the winning vote share gives exactly the same confidence to opposite answers.
+
+Why would a model switch? Consider two ways to earn full credit for agreement.
+One is to work out the answer to each question and produce it reliably.
+The other is to give the same letter for every question.
+The reward compares responses to one question at a time, so it assigns both behaviors the same score.
+We can distinguish them by checking which answers the model gives \emph{across} questions.
+
+We study this distinction on the Challenge split of the AI2 Reasoning Challenge (ARC) \citep{clark2018}.
+We keep the science questions fixed, vary the choices the model sees, and compare rewards with the same training schedule.
+Our prediction was that a single answer would dominate on verification questions but rarely on four-choice questions.
+The first part held. The second failed.
+Even with four choices, two runs gave the same letter on every evaluation question.
+
+The clearest result concerns the two binary tasks.
+Relative to the starting model, rewarding agreement cost 16.2 percentage points of accuracy on verification and 17.8 on two choices.
+Every run also scored below its counterpart trained with the answer key.
+We trace the lost answers, test whether formatting explains them, and ask how often the trained model is unanimously wrong.
+Two further tests separate what the model learns from what we can measure.
+A larger model trained to maximize token-level certainty avoided collapse but still lost accuracy.
+On short free-text questions, grouping equivalent answers raised agreement without a consistent improvement in error detection.
+
+\clearpage
+\section{What does a vote tell us?}
+\label{sec:prior}
+
+\paragraph{Choosing an answer.}
+Self-consistency decoding samples several solutions and takes the most frequent answer \citep{wang2022}.
+With many possible answers, errors can split across alternatives while correct solutions converge.
+On a binary task, every readable mistake supports the same rival.
+A wrong answer can therefore win even when the model sometimes produces a correct solution.
+
+\paragraph{Recognizing errors.}
+A model can use the winning share to decide which answers deserve review \citep{xiong2023}.
+We measure this ranking by the area under the receiver operating characteristic curve (AUROC).
+Take a correct vote and an incorrect vote from different questions.
+AUROC is the probability that the correct vote has higher agreement, with half credit for a tie.
+It leaves open how often any particular vote share, including unanimity, is right.
+
+\paragraph{Training on the winner.}
+\citet{zuo2025} use majority votes to train on unlabeled test problems and report gains in mathematical reasoning.
+We train on separate ARC training prompts.
+Optimizing a proxy can change its relationship to the intended outcome \citep{gao2022}.
+\citet{ding2026} studies how parameter sharing across problems can favor a common answer.
+Our comparisons measure the resulting answer frequencies. They cannot identify which updates produced a shared preference.
+
+\subsection{Why we held the science questions fixed}
+
+An exploratory sweep initially suggested that the answer space mattered.
+We tested Qwen2.5-Instruct at 0.5B, 1.5B and 3B \citep{qwen2024} on 100 items per task.
+At each temperature (0.3, 0.7 and 1.0), we sampled eight answers per item with one seed.
+Table~\ref{tab:sweep} shows the setting closest to the subsequent training experiment.
+
+\begin{table}[ht]
+\centering
+\caption{Agreement AUROC at 1.5B and temperature 1. The second row also accepts an explicit final answer if the response lacks a box. Both rows score the same generations.}
+\label{tab:sweep}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Answer reader & GSM8K & TriviaQA & ARC & StrategyQA\\
+\midrule
+Boxed & 0.958 & 0.828 & 0.707 & 0.629\\
+Allow unboxed & 0.958 & 0.870 & 0.771 & 0.637\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The largest gap separated math problems \citep{cobbe2021} from yes/no questions \citep{geva2021}.
+Those tasks differ in subject matter and difficulty as well as answer space.
+Even on ARC alone, reading more of the same responses changed the score.
+We therefore varied the format within ARC and kept the answer reader fixed for the main comparison.
+
+\subsection{One question in three formats}
+\label{sec:formats}
+
+For each four-option ARC item we draw one distractor and reuse it in the binary variants (Table~\ref{tab:example}).
+The two-choice format keeps the correct option and the distractor.
+Verification presents just one of them.
+Constructing these tasks requires the key even when the training reward ignores it.
+
+\begin{table}[ht]
+\centering
+\caption{The precipitation question. The correct letter changes when we drop two options. Verification asks whether the proposed answer is correct.}
+\label{tab:example}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Format & Options or proposal & Key\\
+\midrule
+Four choices & A. Hail \quad B. Wind \quad C. Rain \quad D. Snow & B\\
+Two choices & A. Wind \quad B. Hail & A\\
+Verification & Proposed answer is \emph{Hail} & No\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On the original test set, the correct two-choice letter is A on 147 items and B on 148.
+The same counts apply to yes and no.
+A constant answer earns close to half credit in either task.
+
+\clearpage
+\section{A controlled comparison of training rewards}
+\label{sec:method}
+
+\subsection{What receives credit?}
+
+For a question $q$, the policy samples eight completions at temperature 1.
+The reader takes the last boxed answer in each completion.
+Write $a_i=\bot$ if the answer cannot be read, and let $n_q(a)$ count the occurrences of each readable answer.
+The most frequent answer $m_q$ can win by a plurality.
+We measure agreement and assign rewards as follows, with $y_q$ the answer key.
+\begin{align}
+ C(q)&=\tfrac{1}{8}\max_{a\ne\bot} n_q(a), &
+ r_i^{\mathrm{Vote}}&=\mathbf{1}\{a_i\ne\bot,\ a_i=m_q\}, \label{eq:vote}\\
+ r_i^{\mathrm{Gold}}&=\mathbf{1}\{a_i=y_q\}, &
+ r_i^{\mathrm{Format}}&=\mathbf{1}\{a_i\ne\bot\}. \label{eq:gold}
+\end{align}
+Unreadable responses take a place in the denominator and count as incorrect.
+With no readable answer we set $C(q)=0$ and mark the vote wrong.
+Ties go to the first tied winner to appear in training and to a seeded random choice in the agreement evaluation.
+Each completion helps choose its own target. The mean \textsc{Vote} reward is exactly $C(q)$.
+
+\paragraph{Where the rewards disagree.}
+Consider a group in which every response is readable and both letters occur.
+If the correct letter wins, \textsc{Vote} and \textsc{Gold} reward exactly the same completions.
+If it loses, every reward flips and each centered advantage changes sign.
+In a unanimous group both rules give constant rewards. Even a unanimous mistake gives \textsc{Gold} no correct completion to reinforce.
+
+\subsection{Optimization and comparisons}
+
+We train Qwen2.5-1.5B-Instruct with one on-policy group relative policy optimization (GRPO) update per batch \citep{shao2024}.
+Within each question we use advantage $A_i=(r_i-\bar r_q)/(\sigma_q+10^{-4})$, where $\sigma_q$ is the population standard deviation.
+Let $\ell_{it}$ be the log probability of token $t$ of completion $i$ and $d_{it}=\ell^{\rm Base}_{it}-\ell_{it}$ the log probability ratio of the frozen to the current policy.
+For $N$ completion tokens we minimize
+\begin{equation}
+\mathcal L=\frac{1}{N}\sum_{i,t}\Big[-A_i\ell_{it}+0.01\big(\exp(d_{it})-d_{it}-1\big)\Big].
+\label{eq:loss}
+\end{equation}
+The second term estimates the Kullback--Leibler (KL) penalty against the frozen policy.
+Longer responses contribute more terms.
+
+We fit rank-16 LoRA adapters with scale parameter 32 in attention and feed-forward layers \citep{hu2021}.
+AdamW uses learning rate $10^{-4}$ and gradient norm clipping at 1.
+Each of 32 updates uses 16 prompts with eight completions per prompt, capped at 512 new tokens.
+Within each format, \textsc{Vote} and \textsc{Gold} share the starting weights, prompt order and sampling settings across five matched training seeds.
+\textsc{Base} denotes the starting model. We also train \textsc{Format} on verification to isolate the extra incentive to match the winner.
+
+\subsection{Evaluation and uncertainty}
+
+We reserve 200 of 1,116 training questions for development.
+One of the 295 original test stems also appeared in development with different options. It never entered a logged update.
+We report the original predictions on 295 questions and use the remaining 294 for retrospective comparisons.
+We measure greedy accuracy and the share of questions receiving the most frequent readable answer.
+We use the training evaluator on both sides because a separate sampling pipeline occasionally produced different greedy answers.
+
+For 95\% intervals we resample seed rows and question columns independently 2,000 times, pairing both policies and holding \textsc{Base} responses fixed across seeds.
+Seed-only intervals use Student's $t$ with questions fixed. These intervals omit uncertainty from choosing analyses after seeing results.
+
+\clearpage
+\section{Accuracy fell on both binary tasks}
+\label{sec:arc}
+
+\paragraph{Before training.}
+Across five sampling seeds on the original questions, the 1.5B model's agreement AUROC was 0.649 for verification, 0.658 for two choices and 0.664 for four.
+The verification minus four-choice difference was $-0.014$, with a paired question-bootstrap interval of $[-0.074,0.047]$.
+
+\paragraph{Sensitivity to scoring.}
+The gap also depended on how we read the answers.
+On the retained questions, the change in this gap from 0.5B to 3B was $-0.138$ under boxed scoring (interval $[-0.250,-0.029]$).
+Accepting explicit unboxed final answers gave $-0.044$ (interval $[-0.140,0.052]$).
+A group with no readable answers gets both the lowest agreement and an incorrect vote, so a reader can affect both sides of the ranking.
+
+\begin{table}[ht]
+\centering
+\caption{Greedy accuracy on the same 294 retained ARC items. The first three columns give percentages. The last two show the advantage over \textsc{Vote} in percentage points, with paired 95\% intervals over training seeds and questions. We compute differences before rounding.}
+\label{tab:main}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Format & Base & Gold & Vote & Base $-$ Vote & Gold $-$ Vote \\
+\midrule
+Verification & 67.0 & 72.5 & 50.8 & $16.2\ [10.2,22.5]$ & $21.7\ [16.3,26.9]$ \\
+Two choices & 73.1 & 85.2 & 55.3 & $17.8\ [8.3,26.9]$ & $29.9\ [21.4,38.4]$ \\
+Four choices & 69.7 & 71.8 & 45.6 & $24.1\ [5.5,42.2]$ & $26.1\ [7.8,43.8]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{After training.}
+On each binary task, every \textsc{Vote} run scored below \textsc{Base} and its paired \textsc{Gold} run (Table~\ref{tab:main}).
+The comparison to \textsc{Base} matters because a gap from \textsc{Gold} alone could simply reflect the benefit of supervision.
+With questions fixed, the seed intervals for the loss from \textsc{Base} were $[13.9,18.5]$ points on verification and $[7.7,27.9]$ on two choices.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/paired.pdf}
+\caption{Individual training runs on the original 295 questions. Each line pairs the same seed under two rewards. The dashed line marks the starting model. Several binary runs end close to chance accuracy.}
+\label{fig:pairs}
+\end{figure}
+
+\paragraph{Where the prediction failed.}
+We defined collapse as giving one answer on at least 90\% of the original test questions.
+We expected at least four of five verification runs to collapse and at least four of five four-choice runs to keep their most common letter below 60\%.
+All five verification runs collapsed, as did four two-choice runs. Only two four-choice runs stayed below 60\%.
+None of the 15 \textsc{Gold} runs collapsed.
+
+The mean four-choice loss conceals two very different outcomes (Figure~\ref{fig:pairs}).
+One run always answered B and scored 25.4\%. Another scored 71.5\%, above the original 69.8\% baseline.
+On the retained questions, the seed-only interval for \textsc{Base} minus \textsc{Vote} spans $[-4.4,52.5]$ points.
+With five runs, the conclusion for four choices depends on how we quantify uncertainty.
+
+\clearpage
+\section{Why could reward rise as accuracy fell?}
+\label{sec:controls}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/training.pdf}
+\caption{Verification trajectories. Thin curves show individual seeds and thick curves show means. The left panel measures winning vote share over successive eight-update windows. The other panels use the same 200 development questions at each checkpoint. All scales are percentages.}
+\label{fig:trajectory}
+\end{figure}
+
+Mean training agreement under \textsc{Vote} rose from 78.2\% in the first window to 98.2\% in the last.
+Meanwhile, the most common answer spread from 51.5\% to 98.4\% of development questions, and accuracy fell from 70.5\% to 50.7\% (Figure~\ref{fig:trajectory}).
+The model gave more consistent answers to each question while making less distinction between questions.
+
+The fraction of training groups with any reward variation fell from 68.6\% to 7.7\%.
+In a retrospective check, we counted unanimous groups among the 640 groups per window across seeds.
+In the first window 63 groups were unanimously wrong. In the last, 265 were unanimously wrong and 326 unanimously right.
+All 591 of these groups earned full reward and supplied zero advantage.
+Under \textsc{Gold}, just 15 groups in the final window were unanimously wrong.
+These counts describe each policy's own samples. They leave open how the initial preference arose.
+
+\subsection{Does the model simply learn to put its answer in a box?}
+
+\textsc{Format} rewards a readable response even if it disagrees with its peers.
+This changes which completions receive credit when a group contains competing readable answers.
+On verification, \textsc{Format} averaged 68.3\% accuracy and beat \textsc{Vote} in every pair, by 17.5 points on average (95\% seed interval $[11.2,23.8]$).
+The dominant answer was 38.5 points more frequent under \textsc{Vote} (interval $[19.4,57.6]$).
+We saw two pairs before specifying this check. The remaining three used a different PyTorch build for \textsc{Format}.
+One \textsc{Format} run still answered no on 88.4\% of questions.
+
+We also followed items where the starting model already supplied a readable answer.
+On these 283 verification and 260 two-choice items, accuracy fell by 18.8 and 29.0 points under \textsc{Vote}.
+Every previously correct response that lost credit still had a readable final answer.
+In the first two-choice run, for instance, 108 correct answers became wrong and 18 wrong answers became correct.
+
+The distinction matters for interpreting \textsc{Gold} as well.
+On two-choice questions, the 34 initially unreadable responses accounted for 10.54 of the 12.04 points gained over \textsc{Base}.
+The remaining questions contributed 1.50 points, with an interval of $[-2.52,5.38]$.
+The first subset starts at zero by construction. Its gains could reflect better reasoning, clearer formatting, or both.
+
+\paragraph{Partial supervision.}
+In an exploratory four-choice comparison, we used the answer key for the first four prompts in each shuffled batch of 16 and the vote for the rest.
+Three of five runs still collapsed. The mean difference from \textsc{Vote} on the original items was $-0.1$ points (seed interval $[-5.2,5.0]$).
+This particular allocation of labels gave no clear improvement.
+
+\clearpage
+\section{When every sample agrees on a wrong answer}
+\label{sec:errors}
+
+If agreement increases after training, even a policy with unchanged accuracy might make more unanimous mistakes.
+We therefore ask both how often a unanimous mistake occurs and how often a unanimous answer is wrong.
+The two-choice task has saved samples for all five training seeds under each reward. Verification has post-training samples for only two \textsc{Vote} seeds.
+We use the two-choice task throughout this section.
+
+\begin{table}[ht]
+\centering
+\caption{Two-choice votes on 294 questions with one common decoding seed. Each rate is a percentage computed within a run and then averaged. A unanimous vote requires eight identical readable answers.}
+\label{tab:unanimous}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Unanimous & Unanimous and wrong & Wrong among unanimous \\
+\midrule
+Base & 9.5 & 1.0 & 10.7\\
+Gold & 72.0 & 6.2 & 7.5\\
+Vote & 98.9 & 44.2 & 44.7\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Under \textsc{Gold}, unanimity became common while the error rate among unanimous votes remained low (Table~\ref{tab:unanimous}).
+Under \textsc{Vote}, nearly every vote was unanimous, including many wrong ones.
+The unconditional gap in unanimous errors between \textsc{Vote} and \textsc{Gold} was 38.0 points, with a paired interval of $[26.5,49.3]$.
+All five differences were positive.
+The questions that receive unanimous answers differ across policies, so we treat the conditional rates as descriptive.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/reversals.pdf}
+\caption{The 25 questions with eight correct starting answers. Each column follows one question across training seeds. Columns are grouped by the correct letter, with the precipitation example first. Gray indicates a group without a unanimous readable answer.}
+\label{fig:reversal}
+\end{figure}
+
+\paragraph{Following the same questions.}
+We chose the opening example after seeing the outputs.
+To place it in context, we selected every question that the starting model answered correctly on all eight draws.
+The five \textsc{Vote} runs turned 18, 6, 18, 3 and 18 of these 25 questions into unanimous errors, respectively.
+Across \textsc{Gold} runs we saw just one such reversal.
+The repeated blocks in Figure~\ref{fig:reversal} have a simple explanation.
+Three policies chose B for every sample on this subset and therefore missed the same 18 questions with key A.
+
+\paragraph{What this says about ranking.}
+Once almost all questions have the same score, ties dominate.
+The estimated change in agreement AUROC from \textsc{Base} to \textsc{Vote} was $-0.076$ with interval $[-0.184,0.031]$.
+The direction of this change remains uncertain.
+Both intervals reflect variation across training seeds and questions. With one decoding seed, we cannot tell how often a fresh sample would reproduce the reversals.
+
+On the opening question, a unanimous vote for wind and a unanimous vote for hail both score one. The key reveals the reversal. The other questions reveal the preference for B.
+
+\clearpage
+\section{Two further tests of confidence}
+\label{sec:extensions}
+
+\subsection{Can a model avoid repetition and still lose accuracy?}
+
+A model can score a completion using its next-token distributions, without comparing final answers \citep{kang2025}.
+Following \citet{zhao2025}, we reward the mean of $D_{\rm KL}(U\Vert p_t)$ over completion tokens.
+Here $U$ is uniform over the vocabulary and $p_t$ is the model distribution at position $t$.
+A sharply peaked distribution can score highly even on a wrong answer.
+
+On four-choice ARC we first ranked correct and incorrect completions \emph{within} each question.
+We rescored saved text by reconstructing tokens, which can change token boundaries.
+We averaged within-question AUROC over questions where both models produced correct and incorrect samples.
+Only 31--40 questions per seed qualified for the 7B versus 1.5B comparison.
+We required a positive 7B advantage with a question-bootstrap interval excluding zero in at least four of five seeds.
+Only one cleared that bar. All five intervals for 3B versus 1.5B included zero.
+
+We then trained with self-certainty on the same schedule as \textsc{Vote}.
+Here the planned collapse rule uses the final development probe. It counts either a dominant answer share of at least 90\% or readability below 50\%.
+At 1.5B, two runs repeated one letter and three produced no readable answers on that probe.
+At 3B, none collapsed, contrary to our prediction. All five still lost accuracy (Table~\ref{tab:certainty}).
+
+\begin{table}[ht]
+\centering
+\caption{Self-certainty training. Collapse is measured on 200 development questions. Accuracy changes use the original 295 test questions and 95\% $t$ intervals across training seeds.}
+\label{tab:certainty}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Model & Collapsed runs & Base accuracy & Accuracy change (points)\\
+\midrule
+1.5B & 5/5 & 69.8\% & $-59.5\ [-77.1,-41.8]$\\
+3B & 0/5 & 80.7\% & $-10.6\ [-13.7,-7.5]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Does recognizing paraphrases make the vote more useful?}
+
+Two short answers can refer to the same entity in different words \citep{kuhn2023}.
+We regrouped eight responses per question on 100 TriviaQA items \citep{joshi2017}, using five sampling seeds at temperature 1 and models of 0.5B, 1.5B, 3B and 7B.
+Each answer joined the first group whose initial member matched it. We checked the winning group's most frequent string against the gold aliases.
+
+One annotator labeled 100 pairs of distinct normalized strings, half selected because an entailment model or Qwen predicted a match.
+We used 50 pairs to tune the BERTScore threshold \citep{zhang2020}. The other 50 shared 18 questions with the first split.
+Only Qwen2.5-14B met our 85\% criterion, matching 44 labels, compared with 41 for bidirectional entailment and 37 for BERTScore.
+Using a mean yes probability of at least 0.5 over both answer orders, Qwen missed six matches and made no false matches on the test pairs.
+
+Grouping by meaning raised average agreement at every size.
+At 3B it rose from 54.1\% to 57.8\%, while AUROC moved from 0.898 to 0.885.
+Across sizes and seeds, 19 of 20 paired question-bootstrap intervals for the AUROC difference included zero.
+We found no consistent ranking benefit on these short answers.
+
+\section{Conclusion}
+A larger vote share helped identify correct answers before training. Yet rewarding the winner increased agreement even on wrong answers, and every binary \textsc{Vote} run lost accuracy.
+The formats change the information shown, so we cannot isolate the effect of answer count.
+The 3B self-certainty runs show that accuracy can fall without collapse.
+Testing whether initial agreement predicts learning gains across sizes requires training those sizes under the same vote reward.
+
+\clearpage
+\section*{Limitations and reproducibility}
+We tested one model size and training horizon for \textsc{Vote}, one distractor per item and a readability control on verification only. The short-answer check uses selected pairs and a single annotator.
+
+One verification \textsc{Gold} run produced 109 responses with multiple boxes, none with conflicting readable keys.
+Rejecting all multiple-box responses reduces the \textsc{Gold} advantage over \textsc{Vote} to 16.4 points (seed interval $[-0.8,33.6]$). Our main rule reads the last box.
+
+We retained the saved answers and scoring code. All 55 final LoRA adapters loaded and changed their base model's logits on a test prompt. We reproduced the TriviaQA tables from cached responses, judge scores and human labels.
+
+\paragraph{AI use.}
+Anthropic Claude and OpenAI Codex assisted with design, coding, training workflows, analysis and writing. The author labeled answer pairs. Codex also checked the tables and packaged the adapters.
+
+\begingroup
+\small\raggedright
+\setlength{\bibsep}{1.5pt}
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\endgroup
+
+\end{document}

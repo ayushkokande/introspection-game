@@ -11,4 +11,4 @@ python -B "$review/tests_review.py" greedy
 python -B "$review/tests_review.py" unanimity
 python -B "$review/tests_review.py" scale
 python -B "$review/verify.py"
-cat "$review/outcomes.json"
+cat "$review/results/outcomes.json"

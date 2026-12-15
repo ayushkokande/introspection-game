@@ -1,5 +1,7 @@
 # Follow-up results
 
+These four checks use the [original review tables](results/). The [14 December follow-up](followup/RESULTS.md) covers the five matched Format runs and the additional readability analysis.
+
 The specifications in experiments/ were committed before these follow-up calculations. Each hypothesis was chosen after seeing the historical results. These are sensitivity checks on previously inspected data. The decisions use unrounded values (verify.py, outcomes.json). They do not replace the historical pass rules.
 
 All tests drop the dev-shared source stem recorded in exposure.json, leaving 294 matched ARC questions. The stem never entered a logged update. Intervals below are 95%. The crossed bootstrap independently resamples intact question columns and seed rows, preserving arm pairing. With only five seeds it is a sensitivity analysis. The rules also require a seed t interval and a paired question bootstrap. “Larger than seed noise” means the paired seed interval excludes zero in the predicted direction. See tests_review.py, inventory.json and experiments/greedy.md. Differences in accuracy and rates are percentage points.

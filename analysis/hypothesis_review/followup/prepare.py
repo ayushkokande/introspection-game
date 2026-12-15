@@ -13,6 +13,7 @@ template = load(RL / "arcyn-format-s0/args.json")
 origin = load(RL / "arcyn-format-s0/provenance.json")
 recorded = (0, 1)
 pending = (2, 3, 4)
+ADDITIONAL_TORCH = "2.8.0+cu128"  # RunPod image runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404, A100-SXM4-80GB
 OUT = HERE.relative_to(Path.cwd()) / "runs"
 
 
@@ -33,7 +34,13 @@ def plan(seed):
 def compare_job(path, arm, seed, expected):
     args = load(path / "args.json")
     assert args == dict(expected, reward=arm, seed=seed, out=args["out"]), path
-    assert load(path / "provenance.json") == origin, path
+    # Code and data hashes must match exactly. The additional seeds ran with torch 2.8.0+cu128 instead of the
+    # original 2.8.0.dev20250319+cu128 (same transformers and numpy); that difference is reported, not rejected.
+    prov = load(path / "provenance.json")
+    assert {k: v for k, v in prov.items() if k != "packages"} == {k: v for k, v in origin.items() if k != "packages"}, path
+    additional = seed in pending and arm == "format"
+    expected_packages = dict(origin["packages"], torch=ADDITIONAL_TORCH) if additional else origin["packages"]
+    assert prov["packages"] == expected_packages, path
     steps = list(range(1, args["steps"] + 1))
     samples = lines(path / "samples.jsonl")
     log = lines(path / "train_log.jsonl")

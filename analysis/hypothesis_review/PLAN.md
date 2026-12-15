@@ -1,5 +1,7 @@
 # Experiment selection
 
+**Original plan, 12 December 2026.** The [verification control](followup/RESULTS.md#verification-control) was completed on 14 December. The [experiment timeline](../../docs/roadmap.md) tracks the remaining questions.
+
 The audit precedes these predictions. They were designed after seeing historic outcomes. The first review commit freezes the analysis rules before the extra tests, so their results are robustness checks of existing runs.
 
 | Priority | Spec | What it decides | GPU hours |

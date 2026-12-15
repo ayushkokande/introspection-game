@@ -5,11 +5,12 @@ from pathlib import Path
 from statistics import mean
 
 here = Path(__file__).resolve().parent
+review_results = here.parent / "results"
 runs = here.parents[2] / "runs/arc_formats_rl_v1_ginkgo"
 
 
-def rows(name):
-    with (here / name).open() as f:
+def rows(path):
+    with path.open() as f:
         return list(csv.DictReader(f))
 
 
@@ -26,8 +27,8 @@ def close(x, y):
 
 def main():
     summary = json.loads((here / "summary.json").read_text())
-    skips = json.loads((here.parent / "exposure.json").read_text())
-    transitions = rows("transitions.csv")
+    skips = json.loads((review_results / "exposure.json").read_text())
+    transitions = rows(here / "transitions.csv")
     groups = summary["retention"]["base_minus_trained"]
     for task in ("arcyn", "arc2"):
         base = original(runs / f"base-{task}/eval_base.jsonl")
@@ -49,8 +50,8 @@ def main():
                     assert int(r["base_right"]) - int(r["trained_right"]) == int(r["lost"]) - int(r["corrected"])
                     losses.append((int(r["lost"]) - int(r["corrected"])) / int(r["n_base_readable"]))
                 close(mean(losses), groups[f"{task}_{reader}_{arm}"]["mean"])
-    health = {r["path"]: r for r in rows("../health.csv")}
-    for r in rows("controls.csv"):
+    health = {r["path"]: r for r in rows(review_results / "health.csv")}
+    for r in rows(here / "controls.csv"):
         if r["cohort"] == "original" and int(r["seed"]) < 2:
             for arm in ("vote", "format"):
                 h = health[f"runs/arc_formats_rl_v1_ginkgo/arcyn-{arm}-s{r['seed']}"]

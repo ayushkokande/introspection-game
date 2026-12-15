@@ -1,102 +1,67 @@
-# Knowing What You Know
+# When agreement becomes the reward
 
-An adversarial RL game for introspective confidence.
-Course project for CSCI-GA 3033-125 (Special Topics: RL with Foundation Models), Ayush Kokande.
+**Can a language model improve its accuracy by rewarding answers that match its own majority vote?**
 
-A model's stated confidence can be calibrated for the wrong reason, for example because a fact is popular.
-The game rewards a student model only for the part of its confidence that an external adversary cannot reproduce:
+[Edit the paper in LaTeX](analysis/hypothesis_review/paper/paper.tex) · [Overleaf source ZIP](analysis/hypothesis_review/paper/paper-source.zip) · [Paper PDF](analysis/hypothesis_review/paper/paper.pdf)
 
+[Illustrated experiment guide (PDF)](output/pdf/Agreement-and-accuracy-experiment-guide.pdf) · [Experiment timeline](docs/roadmap.md) · [Results and checks](analysis/hypothesis_review/README.md) · [Code guide](scripts/README.md)
+
+We sampled eight answers to each question. Before training, the fraction that agreed with the winner helped identify correct answers on GSM8K. When we rewarded matching the winner during training, the model sometimes learned to give the same answer to almost every question.
+
+## What we found
+
+On ARC-Challenge, we asked the same science questions in three formats. These are mean greedy accuracies on 294 retained questions after 32 GRPO updates with LoRA on Qwen2.5-1.5B-Instruct. Each training condition used five seeds. Base is the instruction-tuned model before our training.
+
+| Question format | Base | Gold | Vote | Format |
+| --- | ---: | ---: | ---: | ---: |
+| Yes/no verification | 67.0% | 72.5% | 50.8% | 68.3% |
+| Two choices | 73.1% | 85.2% | 55.3% | — |
+| Four choices | 69.7% | 71.8% | 45.6% | — |
+
+**Gold** rewards the correct answer. **Vote** rewards matching the most frequent readable answer. **Format** rewards any readable answer. We ran the matched Format control only on yes/no verification.
+
+**14 December 2026** · Format beat Vote in all five matched runs by an average of **17.5 percentage points**. In every pair, Vote also repeated one answer more often. The added incentive to agree mattered in this setting. The mechanism and how well this transfers to other models remain open.
+
+[Accuracy comparisons](analysis/hypothesis_review/results/greedy.csv) · [Five matched controls](analysis/hypothesis_review/followup/RESULTS.md#verification-control) · [Per-seed results](analysis/hypothesis_review/followup/controls.csv)
+
+## Where to start
+
+| I want to… | Start here |
+| --- | --- |
+| Understand how the question changed | [Original proposal](docs/proposal.md) → [E0 through E4 and follow-ups](docs/roadmap.md) |
+| Read the formal write-up | [Course paper](analysis/hypothesis_review/paper/paper.pdf) including all five Format controls and [follow-up details](analysis/hypothesis_review/followup/RESULTS.md) |
+| Reproduce the ARC study offline | [Submission instructions](submission/README.md) for the extracted archive. Build it locally with `python scripts/package_submission.py` using the original ARC data and runs. |
+| Trace a number to the underlying data | [Analysis index](analysis/hypothesis_review/README.md) and [paper sources](analysis/hypothesis_review/paper/SOURCES.md) |
+| Find a command, reward or metric | [Scripts by task](scripts/README.md), [model code](src/introspect/) and [configurations](configs/) |
+
+## Repository layout
+
+```text
+docs/                         Proposal, experiment timeline and run instructions
+output/pdf/                   Illustrated guide to the experiments
+analysis/hypothesis_review/   Reports, protocols and CPU analysis
+  results/                    Original review tables and validation records
+  followup/                   Readability checks and the five Format runs
+  paper/                      Manuscript, figures and source archive
+configs/                      Model revisions and experiment settings
+scripts/                      Data preparation, evaluation, training and Slurm jobs
+src/introspect/               Shared model, scoring and dataset code
+tests/                        Local checks for the code and experiment design
 ```
-R_student = S(c_s, y) - S(c_a, y)      S = proper scoring rule (negative Brier or log)
-```
 
-Calibration an outsider can match earns zero, so positive reward is privileged self-knowledge.
+## Run the tests
 
-## Research questions
-
-- **RQ1.** Can RL train confidence that predicts the model's own correctness better than the best heuristic predictor?
-- **RQ2.** Does it generalise to knowledge injected after pretraining (ROME / MEMIT edits)?
-- **RQ3.** Used as a reward, does introspective confidence improve benchmark accuracy, especially for small models?
-
-## Status
-
-| Part | Status |
-|---|---|
-| Scoring rules, reward gap, metrics (AUROC, ECE, Brier decomposition) | done, tested |
-| T1 synthetic key-value world, frozen-answer student, memoriser | done, tested |
-| T1 week-1 residual check (probe ceiling vs. heuristic adversary) | done |
-| T1 game (confidence head + REINFORCE proposer + refit adversary) | first version, runs; does not yet beat the adversary on held-out keys |
-| T2 knowledge editing (MEMIT, dose-response, edit-detection diagnostic) | planned, see `src/introspect/t2` |
-| Section 4 benchmarks (headroom check, rewards A/B, baselines) | planned, see `src/introspect/bench` |
-
-## Setup
+From the repository root, use Python 3.10 or later. The tests run locally with synthetic inputs and small randomly initialized models.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"          # T1 only needs torch, numpy, pyyaml
-pip install -e ".[llm]"          # later: T2 and Section 4
-pytest
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev,llm]"
+python -m pytest -q
 ```
 
-## Running T1
+You can read the saved summaries without downloading model weights. Recomputing the analyses requires the original datasets, run logs and archived inputs, which are excluded from Git. See the [reproduction instructions](analysis/hypothesis_review/README.md#reproduce-the-analysis).
 
-```bash
-# check the pipeline end to end (seconds)
-python scripts/t1.py memorize --config configs/t1_smoke.yaml
-python scripts/t1.py sanity   --config configs/t1_smoke.yaml
-python scripts/t1.py game     --config configs/t1_smoke.yaml
+---
 
-# proposal defaults, 500 X / 500 Y tokens (about a minute on a laptop CPU)
-python scripts/t1.py memorize --config configs/t1_base.yaml
-python scripts/t1.py sanity   --config configs/t1_base.yaml
-python scripts/t1.py game     --config configs/t1_base.yaml
-```
-
-Outputs go to `runs/<run_name>/`.
-
-**Run `sanity` before trusting any game result.** It fits a supervised linear probe on the student's residual stream (the ceiling)
-and the best frequency-based adversary on train keys, then scores both on held-out keys.
-If the probe does not beat the adversary, frequency and noise already determine what is stored and the game has nothing to find.
-Turn the capacity (`student.d_mlp`), Zipf exponent and noise knobs until there is a gap.
-
-## Design decisions that guard against known failure modes
-
-- **Frozen answer path.** The student controls `y` through its answer. With a trainable answer, it can win by answering wrong
-  exactly where the adversary predicts "correct" (see `test_sandbagging_incentive_exists_when_answer_is_trainable`).
-  In T1, block 1 and the unembedding are frozen after memorisation; block 2 and the confidence head read a detached residual
-  and never feed the answer logits.
-- **Key-level split.** The whole game (student, proposer, adversary) sees only `train_keys`; all metrics are on `eval_keys`.
-  Otherwise either player can win by memorising which keys the student gets right.
-- **Fresh adversary at evaluation.** In-game reward is measured against an adversary the proposer has been exploiting.
-  Evaluation refits an adversary from scratch on train keys and scores on held-out keys.
-- **Frozen random embeddings, small width.** Learned per-key embeddings act as a lookup table, and at `d_model: 64` all
-  500 keys are memorised perfectly, leaving nothing to predict. The base config (`d_model: 16`) lands at ~57% accuracy.
-- **Confidence-head input (`student.conf_input`).** Reading the raw residual (`resid`) lets the head memorise correctness
-  per key, because the residual carries each key's unique embedding; it overfits train keys and fails on held-out keys.
-  The default `logits` reads the sorted top-k log-probs of the student's own answer distribution, which cannot encode key
-  identity. Getting `resid` to generalise is itself an experiment.
-- **Proposer exploration floor.** Without `game.uniform_mix`, the proposer collapses onto a few keys within a few hundred
-  steps and the head learns nothing general.
-- **Bounded log score.** Probabilities are clipped so log-score differences stay finite.
-- **What the adversary term does.** `S(c_a, y)` does not depend on `c_s`, so for fixed questions it does not change the
-  confidence gradient. It acts through question proposal. Run with `game.train_proposer: false` as the ablation.
-
-## Layout
-
-```
-configs/                 YAML configs (t1_base = proposal defaults, t1_smoke = quick check)
-scripts/t1.py            T1 entry point: memorize | sanity | game
-src/introspect/
-  scoring.py             proper scoring rules, reward gap, AUROC / ECE / Brier decomposition
-  utils.py               config loading, seeding, JSON output
-  t1/data.py             synthetic key-value world, Zipfian frequency, label noise, key split
-  t1/model.py            student: frozen answer path (block 1) + introspection path (block 2 + head)
-  t1/memorizer.py        stage 1 training, per-key correctness, checkpoints
-  t1/adversary.py        binned-frequency and logistic adversaries; logistic probe
-  t1/sanity.py           week-1 residual check
-  t1/game.py             the introspection game
-  t2/                    knowledge-editing testbed (planned)
-  bench/                 Section 4 benchmark experiments (planned)
-docs/roadmap.md          experiment plan and open questions
-tests/
-```
+Ayush Kokande · NYU CSCI-GA 3033-125 · RL with Foundation Models · Fall 2026

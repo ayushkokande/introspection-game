@@ -1,12 +1,14 @@
 # Training for confidence
 
+**Inventory as of 12 December 2026.** The 42 ARC runs below include the first two Format controls. The [follow-up log](followup/RUNS.md) records the additional three. Review tables live in [results/](results/).
+
 ## Question and scope
 
 Does optimizing confidence without answer labels improve verifiable accuracy over the untrained policy or controls, and does the benefit depend on model size or initial error detection? What happens to the ability to detect errors after RL? The proposal also asks whether smaller models benefit most and could match larger ones. README.md explicitly leaves benefits open. The roadmap asks for held-out evaluation, at least five seeds and intervals (docs/proposal.md, docs/roadmap.md).
 
 ## Which runs exist?
 
-[training.csv](training.csv) gives every saved training directory, with its args.json settings, seed, completed steps, post sampling and checkpoint coverage. [passes.csv](passes.csv) lists each generation with metadata, including greedy passes. [inventory.json](inventory.json) counts them. In the table a product denotes **every** combination. Reused generations and repeated validations do not add independent seeds.
+[training.csv](results/training.csv) gives every saved training directory, with its args.json settings, seed, completed steps, post sampling and checkpoint coverage. [passes.csv](results/passes.csv) lists each generation with metadata, including greedy passes. [inventory.json](results/inventory.json) counts them. In the table a product denotes **every** combination. Reused generations and repeated validations do not add independent seeds.
 
 | Family and evidence | Conditions, differences and seed coverage |
 |---|---|

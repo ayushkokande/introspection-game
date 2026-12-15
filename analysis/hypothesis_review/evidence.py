@@ -1,4 +1,4 @@
-"""Read project files from the repository root. All review output stays beside this file."""
+"""Read project files from the repository root and write review tables to results/."""
 
 from __future__ import annotations
 
@@ -12,8 +12,9 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import t
 
-OUT = Path(__file__).resolve().parent
-assert OUT.parents[1] == Path.cwd(), "Run from the repository root"
+REVIEW = Path(__file__).resolve().parent
+assert REVIEW.parents[1] == Path.cwd(), "Run from the repository root"
+OUT = REVIEW / "results"
 sys.path[:0] = ["src", "scripts"]
 R = Path("runs")
 RL = R / "arc_formats_rl_v1_ginkgo"
@@ -46,10 +47,12 @@ def sha(p):
 
 
 def dump(name, obj):
+    OUT.mkdir(exist_ok=True)
     (OUT / name).write_text(json.dumps(obj, indent=2, allow_nan=False, default=lambda v: v.item()) + "\n")
 
 
 def table(name, rows):
+    OUT.mkdir(exist_ok=True)
     with (OUT / name).open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()

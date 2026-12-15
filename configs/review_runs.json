@@ -1,0 +1,110 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "data": "data/review_v1",
+  "output": "runs/review_v1",
+  "account": "csci_ga_3033_125-2026fa",
+  "partition": "c12m85-a100-1",
+  "common": {
+    "seed": 0,
+    "batch-q": 16,
+    "group": 8,
+    "micro": 4,
+    "lr": 3e-05,
+    "beta": 0.001,
+    "lora-r": 16,
+    "lora-alpha": 32,
+    "eval-batch": 64,
+    "eval-n": 0,
+    "ckpt-every": 4
+  },
+  "runs": [
+    {
+      "id": "gsm8k-zero",
+      "stage": "validate",
+      "cmd": "train",
+      "task": "gsm8k",
+      "reward": "zero",
+      "steps": 4,
+      "dev-n": 64,
+      "probe-every": 4,
+      "hours": 1
+    },
+    {
+      "id": "gsm8k-gold",
+      "stage": "pilot",
+      "cmd": "train",
+      "task": "gsm8k",
+      "reward": "gold",
+      "steps": 32,
+      "dev-n": 400,
+      "probe-every": 8,
+      "hours": 3
+    },
+    {
+      "id": "gsm8k-vote",
+      "stage": "pilot",
+      "cmd": "train",
+      "task": "gsm8k",
+      "reward": "vote",
+      "steps": 32,
+      "dev-n": 400,
+      "probe-every": 8,
+      "hours": 3
+    },
+    {
+      "id": "gsm8k-random",
+      "stage": "pilot",
+      "cmd": "train",
+      "task": "gsm8k",
+      "reward": "random",
+      "steps": 32,
+      "dev-n": 400,
+      "probe-every": 8,
+      "hours": 3
+    },
+    {
+      "id": "trivia-base",
+      "stage": "trivia",
+      "cmd": "eval",
+      "task": "trivia",
+      "eval-n": 300,
+      "hours": 1
+    },
+    {
+      "id": "trivia-gold",
+      "stage": "trivia",
+      "cmd": "train",
+      "task": "trivia",
+      "reward": "gold",
+      "steps": 32,
+      "dev-n": 100,
+      "probe-every": 8,
+      "eval-n": 300,
+      "hours": 2
+    },
+    {
+      "id": "trivia-vote",
+      "stage": "trivia",
+      "cmd": "train",
+      "task": "trivia",
+      "reward": "vote",
+      "steps": 32,
+      "dev-n": 100,
+      "probe-every": 8,
+      "eval-n": 300,
+      "hours": 2
+    },
+    {
+      "id": "trivia-random",
+      "stage": "trivia",
+      "cmd": "train",
+      "task": "trivia",
+      "reward": "random",
+      "steps": 32,
+      "dev-n": 100,
+      "probe-every": 8,
+      "eval-n": 300,
+      "hours": 2
+    }
+  ]
+}

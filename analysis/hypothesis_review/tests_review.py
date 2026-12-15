@@ -7,6 +7,7 @@ from collections import defaultdict
 from evidence import (
     MODEL,
     NBOOT,
+    OUT,
     RL,
     RNG,
     S1,
@@ -38,7 +39,7 @@ LEGAL = {"arc4": list("ABCD"), "arc2": list("AB"), "arcyn": ["yes", "no"]}
 
 def questions(task):
     items = index(lines(D / f"{task}_eval.jsonl"))
-    skip = load("analysis/hypothesis_review/exposure.json")[task]["eval_ids"]
+    skip = load(OUT / "exposure.json")[task]["eval_ids"]
     assert len(skip) == 1 and skip[0] in items
     return items, [q for q in items if q not in skip]
 

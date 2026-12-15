@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import fitz
 
 here = Path(__file__).resolve().parent
-review = here.parent
+review = here.parent / "results"
 root = here.parents[2]
 tex = (here / "paper.tex").read_text()
 build = here / "build"
@@ -57,8 +57,6 @@ for task, title in [("arcyn", "Verification"), ("arc2", "Two choices")]:
     accuracy = [number(r["left_acc"]) for r in (b, g)] + [number(g["right_acc"])]
     gaps = ["$" + number(r["mean"]) + r"\ " + ci(r) + "$" for r in (b, g)]
     table(title, accuracy + gaps, "greedy.csv")
-    includes(number(b["mean"]) + " points" if task == "arc2"
-             else number(b["mean"]) + " percentage points", "greedy.csv")
     includes(number(b["t_low"]) + " to " + number(b["t_high"]), "greedy.csv")
     includes(number(greedy("base", "loose")["mean"]), "greedy.csv")
     if task == "arcyn":
@@ -109,12 +107,45 @@ for seed in [0, 2, 4]:
     stored = {r["qid"]: r["keys"] for r in json.loads(samples.read_text())}
     assert all(stored[q] == ["B"] * 8 for q in example["order"])
 includes("every sample on these 25 questions was B", "post/t1_s0.per_question.json")
-for arm in ["format", "random"]:
-    for seed in ["0", "1"]:
-        r = row("health", task="arcyn", arm=arm, seed=seed)
-        includes(number(r["share"]) + r"\%", "health.csv")
-        if arm == "random" and seed == "1":
-            includes(number(1-float(r["readable"])) + r"\%", "health.csv")
+for seed in ["0", "1"]:
+    r = row("health", task="arcyn", arm="random", seed=seed)
+    includes(number(r["share"]) + r"\%", "health.csv")
+    if seed == "1":
+        includes(number(1-float(r["readable"])) + r"\%", "health.csv")
+followup = here.parent / "followup"
+combined = json.loads((followup / "summary.json").read_text())["verification"]["comparisons"]["retained"]["combined"]
+assert combined["seeds"] == [0, 1, 2, 3, 4] and combined["format_minus_vote_accuracy"]["positive"] == 5
+for key in ("format_minus_vote_accuracy", "vote_minus_format_share"):
+    r = combined[key]
+    includes(number(r["mean"]) + " points", "followup/summary.json")
+    includes("$[" + number(r["t_low"]) + "," + number(r["t_high"]) + "]$", "followup/summary.json")
+with (followup / "controls.csv").open() as f:
+    fmt = [r for r in csv.DictReader(f) if r["cohort"] == "retained"]
+assert len(fmt) == 5
+assert sum(float(r["vote_share"]) == 1 for r in fmt) == 4
+# The abstract describes patterns across runs. Check them against each original
+# evaluation, keeping the numerical comparisons in the tables and results text.
+with (review / "health.csv").open() as f:
+    runs = [r for r in csv.DictReader(f) if r["path"].startswith("runs/arc_formats_rl_v1_ginkgo/")]
+for task, expected in (("arcyn", 5), ("arc2", 4), ("arc4", 2)):
+    for arm in ("vote", "gold"):
+        group = [r for r in runs if r["task"] == task and r["arm"] == arm]
+        assert sorted(int(r["seed"]) for r in group) == list(range(5))
+        assert sum(float(r["share"]) >= .90 for r in group) == (expected if arm == "vote" else 0)
+        if arm == "vote":
+            constant = sorted(r["top"] for r in group if float(r["share"]) == 1)
+            if task == "arcyn":
+                assert constant == ["no", "no", "no", "yes"]
+            if task == "arc4":
+                assert constant == ["B", "D"]
+includes("one run always answered yes and three always answered no", "health.csv")
+includes("Four two-choice and two four-choice runs also collapsed", "health.csv")
+includes(r"None of the 15 \textsc{Gold} runs reached the cutoff", "health.csv")
+includes("in all five pairs, by " + number(combined["format_minus_vote_accuracy"]["mean"]) + " points", "followup/summary.json")
+includes(number(mean(float(r["format_accuracy"]) for r in fmt)) + r"\% accuracy", "followup/controls.csv")
+includes(number(max(float(r["format_share"]) for r in fmt)) + r"\% of questions", "followup/controls.csv")
+includes(number(row("greedy", task="arcyn", reader="strict", evaluator="train_eval", left="base", right="vote",
+                    questions="294")["left_acc"]) + r"\% for \textsc{Base}", "greedy.csv")
 pdf = fitz.open(here / "paper.pdf")
 assert len(pdf) == 8
 assert (here / "paper.pdf").read_bytes() == (build / "paper.pdf").read_bytes()

@@ -1,6 +1,6 @@
 # Run log
 
-All commands ran from the supplied working tree's root. The commands below use `A=analysis/hypothesis_review`. All analysis outputs and scripts are in that directory. No model served, no samples generated, no new optimizer step, cluster job, paid request or accelerator used. Total GPU hours **0**, remaining [X] **not found**, cap [Y] **not found**, smoke limit [Z] **not found** (inventory.json, outcomes.json, DECISIONS.md). GPU smoke requirements therefore never arose. No current balance can be derived from historical billed usage. The launch plan and deferrals are in PLAN.md.
+All commands ran from the supplied working tree's root. The commands below use `A=analysis/hypothesis_review`. Scripts are in that directory. The CSV and JSON outputs listed below are in [results/](results/). The [follow-up log](followup/RUNS.md) covers the later Format runs. No model served, no samples generated, no new optimizer step, cluster job, paid request or accelerator used. Total GPU hours **0**, remaining [X] **not found**, cap [Y] **not found**, smoke limit [Z] **not found** (inventory.json, outcomes.json, DECISIONS.md). GPU smoke requirements therefore never arose. No current balance can be derived from historical billed usage. The launch plan and deferrals are in PLAN.md.
 
 | Command | Inputs and configuration | Seeds | GPU hours | Result |
 |---|---|---|---:|---|

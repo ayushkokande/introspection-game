@@ -1,50 +1,50 @@
 {
-  "sentences": 240,
-  "median_words": 12.0,
+  "sentences": 250,
+  "median_words": 12.5,
   "max_words": 27,
   "over_27": [],
   "terms": {
     "ARC": {
-      "line": 17,
+      "line": 21,
       "section": "Abstract",
       "expanded_here": true
     },
     "AUROC": {
-      "line": 143,
-      "section": "Experimental design",
+      "line": 147,
+      "section": "Method",
       "expanded_here": true
     },
     "GRPO": {
-      "line": 168,
-      "section": "Experimental design",
+      "line": 172,
+      "section": "Method",
       "expanded_here": true
     },
     "KL": {
-      "line": 171,
-      "section": "Experimental design",
+      "line": 175,
+      "section": "Method",
       "expanded_here": true
     }
   },
   "phrases": [],
   "starts": [
     [
-      "on the original",
-      3
-    ],
-    [
-      "the starting model",
-      2
-    ],
-    [
-      "four-choice results varied",
-      2
-    ],
-    [
       "the last two",
       2
     ],
     [
       "we expected at",
+      2
+    ],
+    [
+      "a correct answer",
+      2
+    ],
+    [
+      "on the original",
+      2
+    ],
+    [
+      "we use the",
       2
     ]
   ]

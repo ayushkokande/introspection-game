@@ -6,7 +6,7 @@ import os
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
-REVIEW, ROOT = HERE.parent, HERE.parents[2]
+REVIEW, ROOT = HERE.parent / "results", HERE.parents[2]
 RUNS = ROOT / "runs"
 TRAIN = RUNS / "arc_formats_rl_v1_ginkgo"
 SWEEP = RUNS / "arc_formats_v1_ginkgo" / "Qwen2.5-1.5B-Instruct"

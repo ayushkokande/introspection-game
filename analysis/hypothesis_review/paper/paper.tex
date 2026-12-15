@@ -13,16 +13,20 @@
 \rhead{Course project}
 
 \begin{abstract}
-Does rewarding a language model for agreeing with its own answers improve accuracy?
-We compared three formats of the same science questions from the AI2 Reasoning Challenge (ARC).
-We trained Qwen2.5-1.5B-Instruct for 32 updates, rewarding answers that matched the most frequent choice among eight samples.
-We reanalyzed 294 questions from the original evaluation.
-Mean greedy accuracy was 16.2 percentage points lower than the starting model's on yes/no verification and 17.8 points lower on two-choice questions.
-The starting model scored higher in all five runs of each binary task.
-Four-choice results varied across runs.
-In a separate two-choice analysis with one decoding seed, all eight samples agreed on a wrong answer on 44.2\% of questions after vote training.
-The corresponding rate after training with the answer key was 6.2\%.
-These comparisons cover one trained model size and one training schedule.
+Can a language model learn to answer science questions by voting on its own responses?
+If so, we could use reinforcement learning even when no answer key is available.
+On math problems, researchers have improved accuracy by rewarding answers that match the model's own majority vote \citep{zuo2025}.
+With few choices, however, a model can earn that reward simply by picking the same option every time.
+We expected this shortcut to be common on yes-or-no questions and rare with four choices.
+We tested this prediction with Qwen2.5-1.5B-Instruct on science questions from the AI2 Reasoning Challenge (ARC).
+For each question, we asked the model to choose between two options, choose among four, or verify a proposed answer.
+In one set of runs, we rewarded responses that matched the model's most frequent answer to each question.
+In another, we used the answer key.
+Our preliminary results show that agreement helped predict which answers were correct before training.
+When we rewarded agreement, accuracy fell in every run on both binary tasks.
+The model picked the same option on every test question in most yes-or-no runs and even in some four-choice runs.
+\emph{[Results on self-certainty across model sizes and on grouping equivalent answers in TriviaQA.]}
+\emph{[When can a model's confidence guide its own training?]}
 \end{abstract}
 
 \section{Introduction}
@@ -58,7 +62,7 @@ To see how common such mistakes were, we first count unanimous errors across the
 We then look separately at the questions the starting model answered correctly eight times.
 
 \clearpage
-\section{What can agreement tell us?}
+\section{Related work}
 
 \paragraph{Choosing an answer.}
 Self-consistency decoding samples several reasoning paths and returns the most common answer \citep{wang2022}.
@@ -81,7 +85,7 @@ Increasing a proxy reward can hurt the outcome it was meant to represent \citep{
 In closely related work, \citet{ding2026} studies how sharing parameters across problems can drive a policy toward one answer.
 We measure how often one answer dominates across questions, leaving the mechanism open.
 
-\section{Experimental design}
+\section{Method}
 \subsection{One science question, three ways to answer}
 
 We retain ARC-Challenge questions with four options and one answer key.
@@ -191,8 +195,9 @@ With five runs, these intervals are sensitive to individual seeds.
 They do not account for our choice of analyses after seeing the original results.
 
 \clearpage
-\section{Does agreement identify correct answers before training?}
+\section{Experiments}
 
+\paragraph{Does agreement identify correct answers before training?}
 For the 1.5B model, mean AUROC ranged from 0.649 to 0.664 across formats (Table~\ref{tab:ranking}).
 The verification score was $0.014$ lower than the four-choice score.
 The 95\% interval for that difference was $[-0.074,0.047]$ when we resampled questions.
@@ -375,12 +380,16 @@ This stricter rule leaves the direction of the gap uncertain.
 
 \subsection{Readability, random rewards and partial labels}
 
-We tried rewarding any readable answer on verification.
-On the original 295 questions, the most frequent answer accounted for 52.5\% of predictions in one run and 88.5\% in the other.
-Two controls with random binary rewards reached 55.6\% and 41.0\%.
-In the latter run, 31.5\% of answers were unreadable.
-Unreadable answers also lower the share attributed to the most frequent answer.
-With only two seeds per control, we cannot isolate the effect of rewarding agreement from the pressure to produce readable outputs.
+We tried rewarding any readable answer on verification (\textsc{Format}), with five seeds matched to the \textsc{Vote} runs.
+On the 294 retained questions, \textsc{Format} averaged 68.3\% accuracy against 67.0\% for \textsc{Base}.
+It beat \textsc{Vote} in all five pairs, by 17.5 points with a seed interval of $[11.2,23.8]$.
+\textsc{Vote} gave its most frequent answer 38.5 points more often, with a seed interval of $[19.4,57.6]$.
+One \textsc{Format} run still answered no on 88.4\% of questions.
+We saw two pairs before fixing this comparison.
+The last three \textsc{Format} runs used a different PyTorch build.
+Two controls with random binary rewards reached top answer shares of 55.6\% and 41.0\%.
+In the latter run, 31.5\% of answers were unreadable, which also lowers the share attributed to the most frequent answer.
+With two seeds, the random controls remain inconclusive.
 
 We also tested whether a few labels per batch would help on four-choice questions.
 The first four of the 16 shuffled prompts used the answer key and the rest used the vote.
@@ -398,11 +407,13 @@ In the separate sampling pipeline the two-choice \textsc{Gold} advantage over \t
 Both evaluations use questions we had already inspected.
 
 \paragraph{What remains open.}
-The model saw different information in each format, and we drew only one distractor per question.
-We cannot attribute the differences between formats to the number of choices.
-Completing the readability-only controls would help test whether rewarding a recognizable answer is enough to produce the repetition seen in verification.
+The formats differ in the information shown as well as the number of choices.
+We drew one distractor per question and tested \textsc{Format} only on verification.
 New decoding seeds would test how often the unanimous errors recur.
-Testing the proposed link between initial agreement and training outcomes across sizes requires training the other models.
+Testing whether initial agreement predicts training gains requires training more model sizes.
+Two further questions concern other ways to measure confidence.
+Do larger models repeat one answer when rewarded for self-certainty, even if it predicts correctness better?
+On free-text questions, does counting paraphrases as the same answer improve error detection?
 
 \paragraph{Conclusion.}
 After 32 updates, each vote-trained run of Qwen2.5-1.5B-Instruct scored below the starting model on its binary ARC task.
@@ -414,12 +425,15 @@ Why a particular run came to favor one answer remains unresolved.
 Section~3 describes the question transformations, reward rules, training settings and uncertainty estimates.
 The accompanying project files include a run inventory, paired scores and scripts for recomputing the comparisons from stored answers.
 The figure script identifies the source question and checks the sampled answers behind the opening example.
-The analyses use saved generations.
-The trained ARC adapters were unavailable locally, so the checks do not reproduce training or test new decoding seeds.
+We retained adapters for the three additional \textsc{Format} runs.
+The original ARC adapters were unavailable locally.
+Our checks use saved responses and do not repeat training or test new decoding seeds.
 
 \section*{AI use statement}
-OpenAI Codex assisted with the retrospective audit, refinement of hypotheses and analysis of saved model outputs.
-It also helped check references, write analysis and plotting code, draft and edit the manuscript, and prepare the figures and typesetting.
+Anthropic Claude assisted with experiment design, implementation, training runs and the additional readability controls.
+OpenAI Codex assisted with the retrospective audit, refinement of hypotheses, analysis of saved outputs and preparation of the code archive.
+Both tools helped draft and edit the manuscript.
+Codex also helped check references, prepare figures and typeset the paper.
 The numerical comparisons come from the course project's recorded runs.
 
 \bibliography{references}

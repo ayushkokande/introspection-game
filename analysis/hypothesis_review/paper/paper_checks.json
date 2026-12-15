@@ -19,10 +19,6 @@
     ],
     [
       "greedy.csv",
-      "16.2 percentage points"
-    ],
-    [
-      "greedy.csv",
       "13.9 to 18.5"
     ],
     [
@@ -36,10 +32,6 @@
     [
       "greedy.csv",
       "Two choices & 73.1 & 85.2 & 55.3 & $17.8\\ [8.3,26.9]$ & $29.9\\ [21.4,38.4]$\\\\"
-    ],
-    [
-      "greedy.csv",
-      "17.8 points"
     ],
     [
       "greedy.csv",
@@ -171,14 +163,6 @@
     ],
     [
       "health.csv",
-      "52.5\\%"
-    ],
-    [
-      "health.csv",
-      "88.5\\%"
-    ],
-    [
-      "health.csv",
       "55.6\\%"
     ],
     [
@@ -188,6 +172,50 @@
     [
       "health.csv",
       "31.5\\%"
+    ],
+    [
+      "followup/summary.json",
+      "17.5 points"
+    ],
+    [
+      "followup/summary.json",
+      "$[11.2,23.8]$"
+    ],
+    [
+      "followup/summary.json",
+      "38.5 points"
+    ],
+    [
+      "followup/summary.json",
+      "$[19.4,57.6]$"
+    ],
+    [
+      "health.csv",
+      "one run always answered yes and three always answered no"
+    ],
+    [
+      "health.csv",
+      "Four two-choice and two four-choice runs also collapsed"
+    ],
+    [
+      "health.csv",
+      "None of the 15 \\textsc{Gold} runs reached the cutoff"
+    ],
+    [
+      "followup/summary.json",
+      "in all five pairs, by 17.5 points"
+    ],
+    [
+      "followup/controls.csv",
+      "68.3\\% accuracy"
+    ],
+    [
+      "followup/controls.csv",
+      "88.4\\% of questions"
+    ],
+    [
+      "greedy.csv",
+      "67.0\\% for \\textsc{Base}"
     ]
   ],
   "tables": 4,

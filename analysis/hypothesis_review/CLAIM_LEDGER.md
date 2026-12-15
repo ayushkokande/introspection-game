@@ -1,5 +1,7 @@
 # Claim ledger
 
+**12 December 2026.** The evidence below uses the original [review tables](results/). See the [14 December supplement](followup/RESULTS.md#claim-ledger-supplement) for the completed verification control and the readability check.
+
 Strength refers to the scoped evidence. “Strong” requires consistency across repeated seeds and questions for the stated sample or a directly checked fact about the files. “Moderate” has a material measurement or generalization limit. “Weak” is suggestive. “Unsupported” includes contradicted and untested claims. All training statements below concern Qwen2.5-1.5B-Instruct with the saved settings unless specified (training.csv). The final column supplies replacement wording for softened claims.
 
 | Claim | Evidence (file path) | Strength | Caveat | Keep / soften / drop |
