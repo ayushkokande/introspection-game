@@ -1,0 +1,16 @@
+{
+  "judge_source_files_verified": 3,
+  "trivia_source_files_verified": 129,
+  "evaluation_sha256": "7e1e1dc3675770da20b94e757dbffa99d9bfff73f348d9614d4f5f7c91a46016",
+  "sweep_code_files_verified": 10,
+  "dev": {
+    "same": 19,
+    "different": 31
+  },
+  "test": {
+    "same": 19,
+    "different": 31
+  },
+  "annotation_sha256": "497b51c1bad497469b2ec33597f0407340d8c1067316a0f07d88762fb7d92576",
+  "pairs": 100
+}

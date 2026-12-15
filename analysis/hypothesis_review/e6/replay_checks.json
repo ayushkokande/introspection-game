@@ -1,0 +1,16 @@
+{
+  "archive": "E6-replay.zip",
+  "sha256": "f97cd3844c0fe2cd91501cf7d50173442c975c02045d1207bbde3d8416a955f6",
+  "versions": {
+    "python": "3.12.12",
+    "numpy": "2.4.1",
+    "scipy": "1.17.1"
+  },
+  "byte_identical": [
+    "e6_report.json",
+    "by_seed.csv",
+    "by_model.csv",
+    "validation.json"
+  ],
+  "gpu_hours": 0
+}
