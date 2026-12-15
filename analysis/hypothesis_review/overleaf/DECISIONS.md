@@ -1,0 +1,8 @@
+# Manuscript revision decisions
+
+- Retain the title and author. Copy the original source through the end of the abstract byte for byte. The user's last instruction preserves both bracketed prompts. Leave the old paper, original calculations, code package and checkpoint release intact.
+- Put the new version in a separate directory to protect the modified working paper and avoid changing the inputs of the earlier course package. Use the existing ICLR style, fonts and figures. Split the abstract and body for independent editing. The full source archive includes only the typesetting inputs.
+- Lead with the binary comparison. Explain why the original format prediction failed. Use the earlier cross-task study to motivate the design. Use self-certainty to test whether avoiding collapse suffices and TriviaQA to examine the measurement of agreement. The latter comparisons do not test whether increasing model size improves the vote reward.
+- Keep original and retrospective denominators explicit. Pair the four-choice bootstrap interval with its seed-only interval because the answer depends on how uncertainty is measured. Distinguish the original repetition rule from the development rule that also counts unreadable output under self-certainty.
+- Count unanimous groups in the windows already plotted. This is a retrospective description of each policy's recorded training samples. The different policies see different completions and successive windows use different prompts. No causal mechanism or new held-out test is claimed.
+- Use local checks for prose, sources, layout and reproducibility. Do not infer human authorship from prose scores. The [source map](README.md) keeps file paths outside the typeset paper.

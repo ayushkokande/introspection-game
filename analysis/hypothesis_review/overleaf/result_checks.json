@@ -1,0 +1,247 @@
+{
+  "abstract_matches_saved_source": true,
+  "abstract_sha256": "8c48db11469161ad87226524943ca452d26f18e10c85ddb51b874dd11244d168",
+  "checks": [
+    {
+      "source": "analysis/hypothesis_review/results/sampling.csv",
+      "matched": [
+        "Boxed & 0.958 & 0.828 & 0.707 & 0.629"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/sampling.csv",
+      "matched": [
+        "Allow unboxed & 0.958 & 0.870 & 0.771 & 0.637"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/validation.json",
+      "matched": [
+        "147 items and B on 148",
+        "1,116 training questions"
+      ]
+    },
+    {
+      "source": "runs/arc_formats_v1_ginkgo/e4_report.json",
+      "matched": [
+        "0.649",
+        "0.658",
+        "0.664"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/format_gaps.csv",
+      "matched": [
+        "-0.014",
+        "[-0.074,0.047]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/scale.csv",
+      "matched": [
+        "-0.138",
+        "[-0.250,-0.029]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/scale.csv",
+      "matched": [
+        "-0.044",
+        "[-0.140,0.052]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/greedy.csv",
+      "matched": [
+        "Verification & 67.0 & 72.5 & 50.8 & $16.2\\ [10.2,22.5]$ & $21.7\\ [16.3,26.9]$",
+        "[13.9,18.5]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/greedy.csv",
+      "matched": [
+        "Two choices & 73.1 & 85.2 & 55.3 & $17.8\\ [8.3,26.9]$ & $29.9\\ [21.4,38.4]$",
+        "[7.7,27.9]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/greedy.csv",
+      "matched": [
+        "Four choices & 69.7 & 71.8 & 45.6 & $24.1\\ [5.5,42.2]$ & $26.1\\ [7.8,43.8]$",
+        "[-4.4,52.5]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/partition.csv",
+      "matched": [
+        "1.50"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/partition.csv",
+      "matched": [
+        "[-2.52,5.38]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/partition.csv",
+      "matched": [
+        "10.54"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/greedy.csv",
+      "matched": [
+        "12.04"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/greedy.csv",
+      "matched": [
+        "16.4",
+        "[-0.8,33.6]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/contrasts.csv",
+      "matched": [
+        "-0.1",
+        "[-5.2,5.0]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/followup/summary.json",
+      "matched": [
+        "17.5",
+        "[11.2,23.8]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/followup/summary.json",
+      "matched": [
+        "38.5",
+        "[19.4,57.6]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/followup/summary.json",
+      "matched": [
+        "18.8",
+        "283"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/followup/summary.json",
+      "matched": [
+        "29.0",
+        "260"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/overleaf/group_counts.json",
+      "matched": [
+        "63 groups were unanimously wrong",
+        "265 were unanimously wrong and 326 unanimously right",
+        "All 591 of these groups",
+        "just 15 groups",
+        "68.6",
+        "7.7",
+        "78.2",
+        "98.2"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/paper/figure_data.json",
+      "matched": [
+        "51.5",
+        "98.4"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/paper/figure_data.json",
+      "matched": [
+        "70.5",
+        "50.7"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/paper/figure_data.json",
+      "matched": [
+        "18, 6, 18, 3 and 18"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/error_rates.csv",
+      "matched": [
+        "Base & 9.5 & 1.0 & 10.7"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/error_rates.csv",
+      "matched": [
+        "Gold & 72.0 & 6.2 & 7.5"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/error_rates.csv",
+      "matched": [
+        "Vote & 98.9 & 44.2 & 44.7"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/unanimity.csv",
+      "matched": [
+        "38.0",
+        "[26.5,49.3]"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/results/unanimity.csv",
+      "matched": [
+        "-0.076",
+        "[-0.184,0.031]"
+      ]
+    },
+    {
+      "source": "runs/e5_certainty_v1/e5_certainty_report.json",
+      "matched": [
+        "31--40 questions"
+      ]
+    },
+    {
+      "source": "runs/e5_certainty_rl_v1/e5_training_report.json",
+      "matched": [
+        "1.5B & 5/5 & 69.8\\% & $-59.5\\ [-77.1,-41.8]$"
+      ]
+    },
+    {
+      "source": "runs/e5_certainty_rl_v1/e5_training_report.json",
+      "matched": [
+        "3B & 0/5 & 80.7\\% & $-10.6\\ [-13.7,-7.5]$"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/e6/validation.json",
+      "matched": [
+        "19 of 20",
+        "matching 44 labels",
+        "41 for bidirectional entailment and 37 for BERTScore"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/e6/by_model.csv",
+      "matched": [
+        "54.1",
+        "57.8",
+        "0.898",
+        "0.885"
+      ]
+    },
+    {
+      "source": "analysis/hypothesis_review/checkpoint_submission/verification.json",
+      "matched": [
+        "All 55 final LoRA adapters"
+      ]
+    }
+  ]
+}
