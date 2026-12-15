@@ -1,0 +1,16 @@
+{
+  "status": "approved_2026-12-14",
+  "card": "E5 stage A",
+  "models": ["Qwen/Qwen2.5-7B-Instruct"],
+  "tasks": ["arc4"],
+  "data": "data/arc_formats_v1",
+  "split": "eval",
+  "questions_per_task": "all",
+  "question_selection_seed": 0,
+  "temperatures": [1.0],
+  "samples_per_group": 8,
+  "sampling_seeds": [0, 1, 2, 3, 4],
+  "greedy_once_per_model_and_question": true,
+  "max_new_tokens": {"arc4": 512},
+  "scope": "7B samples on the 295 E4 four-choice ARC questions, same settings as E4 stage 1, for self-certainty scoring; no training"
+}

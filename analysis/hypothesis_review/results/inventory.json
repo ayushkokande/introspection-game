@@ -1,0 +1,32 @@
+{
+  "gpu_hours": 0,
+  "bootstrap_draws": 2000,
+  "seed": 0,
+  "interval_percent": 95,
+  "training_dirs": {
+    "all_tasks_v1_cfa": 3,
+    "all_tasks_v1_cfb": 4,
+    "all_tasks_v1_ginkgo": 9,
+    "all_tasks_v1_runpod": 9,
+    "arc_formats_rl_v1_ginkgo": 42
+  },
+  "train_records": 67,
+  "arc_post": 39,
+  "dev_only_pilots": 20,
+  "other_post_bases": 1,
+  "validations": 4,
+  "E4_greedy_bases": 3,
+  "sampling_by_root": {
+    "agreement_sweep_v1": 36,
+    "arc_formats_rl_v1_ginkgo": 40,
+    "arc_formats_v1_ginkgo": 45,
+    "local_baseline_v1": 5,
+    "reader_dev_v1": 12
+  },
+  "e0_dev": {
+    "runs/step0_dev/Qwen2.5-0.5B-Instruct/gsm8k_dev.greedy.jsonl": 200,
+    "runs/step0_dev/Qwen2.5-0.5B-Instruct/gsm8k_dev.seed0.jsonl": 800
+  },
+  "python": "3.12.12",
+  "numpy": "2.4.1"
+}

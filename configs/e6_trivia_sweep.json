@@ -1,0 +1,16 @@
+{
+  "status": "approved_2026-12-14",
+  "card": "E6",
+  "models": ["Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen2.5-7B-Instruct"],
+  "tasks": ["trivia"],
+  "data": "data/review_v1",
+  "split": "eval",
+  "questions_per_task": 100,
+  "question_selection_seed": 0,
+  "temperatures": [1.0],
+  "samples_per_group": 8,
+  "sampling_seeds": [0, 1, 2, 3, 4],
+  "greedy_once_per_model_and_question": true,
+  "max_new_tokens": {"trivia": 512},
+  "scope": "TriviaQA, the 100 E3 questions, T=1.0, 5 sampling seeds, 0.5B-7B; agreement re-scored by judges; no training"
+}

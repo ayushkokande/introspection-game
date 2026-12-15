@@ -1,0 +1,490 @@
+{
+  "vote": {
+    "pooled": [
+      {
+        "groups": 640,
+        "variable_reward": 439,
+        "vote_matches": 4003,
+        "any_unreadable": 202,
+        "split_aligned": 158,
+        "unanimous_correct": 138,
+        "split_opposed": 79,
+        "unanimous_wrong": 63
+      },
+      {
+        "groups": 640,
+        "variable_reward": 209,
+        "vote_matches": 4631,
+        "unanimous_correct": 235,
+        "split_aligned": 89,
+        "split_opposed": 60,
+        "any_unreadable": 61,
+        "unanimous_wrong": 195
+      },
+      {
+        "groups": 640,
+        "variable_reward": 126,
+        "vote_matches": 4864,
+        "split_opposed": 42,
+        "unanimous_correct": 272,
+        "split_aligned": 56,
+        "any_unreadable": 28,
+        "unanimous_wrong": 242
+      },
+      {
+        "groups": 640,
+        "variable_reward": 49,
+        "vote_matches": 5027,
+        "unanimous_correct": 326,
+        "unanimous_wrong": 265,
+        "any_unreadable": 3,
+        "split_aligned": 19,
+        "split_opposed": 27
+      }
+    ],
+    "by_seed": [
+      [
+        {
+          "groups": 128,
+          "variable_reward": 108,
+          "vote_matches": 779,
+          "any_unreadable": 37,
+          "split_aligned": 55,
+          "unanimous_correct": 19,
+          "split_opposed": 16,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 87,
+          "vote_matches": 819,
+          "unanimous_correct": 30,
+          "split_aligned": 41,
+          "split_opposed": 32,
+          "any_unreadable": 14,
+          "unanimous_wrong": 11
+        },
+        {
+          "groups": 128,
+          "variable_reward": 29,
+          "vote_matches": 967,
+          "split_opposed": 13,
+          "unanimous_correct": 57,
+          "split_aligned": 12,
+          "any_unreadable": 4,
+          "unanimous_wrong": 42
+        },
+        {
+          "groups": 128,
+          "variable_reward": 1,
+          "vote_matches": 1023,
+          "unanimous_correct": 66,
+          "unanimous_wrong": 61,
+          "any_unreadable": 1
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 58,
+          "vote_matches": 868,
+          "any_unreadable": 30,
+          "split_opposed": 17,
+          "unanimous_correct": 46,
+          "split_aligned": 11,
+          "unanimous_wrong": 24
+        },
+        {
+          "groups": 128,
+          "variable_reward": 11,
+          "vote_matches": 1012,
+          "unanimous_wrong": 60,
+          "split_opposed": 2,
+          "unanimous_correct": 57,
+          "any_unreadable": 9
+        },
+        {
+          "groups": 128,
+          "variable_reward": 2,
+          "vote_matches": 1022,
+          "unanimous_correct": 53,
+          "unanimous_wrong": 73,
+          "any_unreadable": 2
+        },
+        {
+          "groups": 128,
+          "variable_reward": 1,
+          "vote_matches": 1023,
+          "unanimous_wrong": 57,
+          "unanimous_correct": 70,
+          "any_unreadable": 1
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 99,
+          "vote_matches": 759,
+          "any_unreadable": 54,
+          "unanimous_correct": 22,
+          "split_opposed": 16,
+          "split_aligned": 29,
+          "unanimous_wrong": 7
+        },
+        {
+          "groups": 128,
+          "variable_reward": 4,
+          "vote_matches": 1020,
+          "unanimous_wrong": 66,
+          "unanimous_correct": 58,
+          "any_unreadable": 4
+        },
+        {
+          "groups": 128,
+          "variable_reward": 0,
+          "vote_matches": 1024,
+          "unanimous_wrong": 62,
+          "unanimous_correct": 66
+        },
+        {
+          "groups": 128,
+          "variable_reward": 0,
+          "vote_matches": 1024,
+          "unanimous_correct": 69,
+          "unanimous_wrong": 59
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 59,
+          "vote_matches": 870,
+          "any_unreadable": 27,
+          "split_opposed": 13,
+          "split_aligned": 19,
+          "unanimous_correct": 38,
+          "unanimous_wrong": 31
+        },
+        {
+          "groups": 128,
+          "variable_reward": 12,
+          "vote_matches": 1010,
+          "unanimous_wrong": 58,
+          "unanimous_correct": 58,
+          "split_opposed": 1,
+          "any_unreadable": 11
+        },
+        {
+          "groups": 128,
+          "variable_reward": 10,
+          "vote_matches": 1014,
+          "unanimous_wrong": 62,
+          "unanimous_correct": 56,
+          "any_unreadable": 10
+        },
+        {
+          "groups": 128,
+          "variable_reward": 1,
+          "vote_matches": 1023,
+          "unanimous_correct": 64,
+          "unanimous_wrong": 63,
+          "any_unreadable": 1
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 115,
+          "vote_matches": 727,
+          "any_unreadable": 54,
+          "split_aligned": 44,
+          "unanimous_correct": 13,
+          "split_opposed": 17
+        },
+        {
+          "groups": 128,
+          "variable_reward": 95,
+          "vote_matches": 770,
+          "split_aligned": 48,
+          "unanimous_correct": 32,
+          "split_opposed": 25,
+          "any_unreadable": 23
+        },
+        {
+          "groups": 128,
+          "variable_reward": 85,
+          "vote_matches": 837,
+          "any_unreadable": 12,
+          "split_aligned": 44,
+          "split_opposed": 29,
+          "unanimous_correct": 40,
+          "unanimous_wrong": 3
+        },
+        {
+          "groups": 128,
+          "variable_reward": 46,
+          "vote_matches": 934,
+          "unanimous_correct": 57,
+          "split_aligned": 19,
+          "split_opposed": 27,
+          "unanimous_wrong": 25
+        }
+      ]
+    ]
+  },
+  "gold": {
+    "pooled": [
+      {
+        "groups": 640,
+        "variable_reward": 518,
+        "vote_matches": 3731,
+        "any_unreadable": 208,
+        "split_aligned": 204,
+        "unanimous_correct": 109,
+        "split_opposed": 110,
+        "unanimous_wrong": 9
+      },
+      {
+        "groups": 640,
+        "variable_reward": 484,
+        "vote_matches": 3993,
+        "split_aligned": 282,
+        "unanimous_correct": 146,
+        "split_opposed": 128,
+        "any_unreadable": 75,
+        "unanimous_wrong": 9
+      },
+      {
+        "groups": 640,
+        "variable_reward": 481,
+        "vote_matches": 4002,
+        "split_aligned": 283,
+        "unanimous_correct": 144,
+        "split_opposed": 127,
+        "any_unreadable": 72,
+        "unanimous_wrong": 14
+      },
+      {
+        "groups": 640,
+        "variable_reward": 449,
+        "vote_matches": 4124,
+        "any_unreadable": 51,
+        "split_aligned": 299,
+        "unanimous_correct": 172,
+        "split_opposed": 103,
+        "unanimous_wrong": 15
+      }
+    ],
+    "by_seed": [
+      [
+        {
+          "groups": 128,
+          "variable_reward": 106,
+          "vote_matches": 761,
+          "any_unreadable": 38,
+          "split_aligned": 51,
+          "unanimous_correct": 20,
+          "split_opposed": 17,
+          "unanimous_wrong": 2
+        },
+        {
+          "groups": 128,
+          "variable_reward": 102,
+          "vote_matches": 789,
+          "split_aligned": 56,
+          "unanimous_correct": 25,
+          "split_opposed": 27,
+          "any_unreadable": 19,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 95,
+          "vote_matches": 803,
+          "split_aligned": 47,
+          "unanimous_correct": 32,
+          "split_opposed": 26,
+          "any_unreadable": 22,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 94,
+          "vote_matches": 805,
+          "any_unreadable": 15,
+          "split_aligned": 53,
+          "unanimous_correct": 32,
+          "split_opposed": 27,
+          "unanimous_wrong": 1
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 92,
+          "vote_matches": 790,
+          "any_unreadable": 32,
+          "split_opposed": 25,
+          "split_aligned": 35,
+          "unanimous_wrong": 5,
+          "unanimous_correct": 31
+        },
+        {
+          "groups": 128,
+          "variable_reward": 96,
+          "vote_matches": 809,
+          "split_aligned": 60,
+          "split_opposed": 23,
+          "unanimous_correct": 31,
+          "any_unreadable": 13,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 103,
+          "vote_matches": 782,
+          "any_unreadable": 24,
+          "unanimous_correct": 22,
+          "split_aligned": 53,
+          "split_opposed": 26,
+          "unanimous_wrong": 3
+        },
+        {
+          "groups": 128,
+          "variable_reward": 99,
+          "vote_matches": 802,
+          "split_aligned": 67,
+          "any_unreadable": 13,
+          "unanimous_correct": 25,
+          "split_opposed": 21,
+          "unanimous_wrong": 2
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 106,
+          "vote_matches": 731,
+          "any_unreadable": 38,
+          "unanimous_correct": 21,
+          "split_aligned": 46,
+          "split_opposed": 23
+        },
+        {
+          "groups": 128,
+          "variable_reward": 96,
+          "vote_matches": 805,
+          "split_aligned": 60,
+          "unanimous_correct": 30,
+          "any_unreadable": 5,
+          "split_opposed": 31,
+          "unanimous_wrong": 2
+        },
+        {
+          "groups": 128,
+          "variable_reward": 88,
+          "vote_matches": 827,
+          "split_aligned": 56,
+          "unanimous_correct": 36,
+          "split_opposed": 23,
+          "unanimous_wrong": 4,
+          "any_unreadable": 9
+        },
+        {
+          "groups": 128,
+          "variable_reward": 91,
+          "vote_matches": 819,
+          "split_aligned": 55,
+          "unanimous_correct": 36,
+          "split_opposed": 25,
+          "unanimous_wrong": 1,
+          "any_unreadable": 11
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 116,
+          "vote_matches": 703,
+          "any_unreadable": 53,
+          "split_opposed": 26,
+          "unanimous_correct": 10,
+          "split_aligned": 38,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 98,
+          "vote_matches": 789,
+          "split_opposed": 25,
+          "split_aligned": 50,
+          "any_unreadable": 24,
+          "unanimous_correct": 28,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 93,
+          "vote_matches": 816,
+          "split_aligned": 58,
+          "unanimous_correct": 31,
+          "split_opposed": 30,
+          "unanimous_wrong": 4,
+          "any_unreadable": 5
+        },
+        {
+          "groups": 128,
+          "variable_reward": 78,
+          "vote_matches": 866,
+          "unanimous_correct": 42,
+          "split_opposed": 17,
+          "split_aligned": 57,
+          "unanimous_wrong": 7,
+          "any_unreadable": 5
+        }
+      ],
+      [
+        {
+          "groups": 128,
+          "variable_reward": 98,
+          "vote_matches": 746,
+          "any_unreadable": 47,
+          "unanimous_correct": 27,
+          "split_aligned": 34,
+          "split_opposed": 19,
+          "unanimous_wrong": 1
+        },
+        {
+          "groups": 128,
+          "variable_reward": 92,
+          "vote_matches": 801,
+          "split_aligned": 56,
+          "split_opposed": 22,
+          "unanimous_correct": 32,
+          "any_unreadable": 14,
+          "unanimous_wrong": 4
+        },
+        {
+          "groups": 128,
+          "variable_reward": 102,
+          "vote_matches": 774,
+          "split_aligned": 69,
+          "split_opposed": 22,
+          "unanimous_correct": 23,
+          "unanimous_wrong": 2,
+          "any_unreadable": 12
+        },
+        {
+          "groups": 128,
+          "variable_reward": 87,
+          "vote_matches": 832,
+          "any_unreadable": 7,
+          "split_aligned": 67,
+          "unanimous_correct": 37,
+          "split_opposed": 13,
+          "unanimous_wrong": 4
+        }
+      ]
+    ]
+  }
+}

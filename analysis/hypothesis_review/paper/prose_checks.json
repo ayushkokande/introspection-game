@@ -1,0 +1,51 @@
+{
+  "sentences": 250,
+  "median_words": 12.5,
+  "max_words": 27,
+  "over_27": [],
+  "terms": {
+    "ARC": {
+      "line": 21,
+      "section": "Abstract",
+      "expanded_here": true
+    },
+    "AUROC": {
+      "line": 147,
+      "section": "Method",
+      "expanded_here": true
+    },
+    "GRPO": {
+      "line": 172,
+      "section": "Method",
+      "expanded_here": true
+    },
+    "KL": {
+      "line": 175,
+      "section": "Method",
+      "expanded_here": true
+    }
+  },
+  "phrases": [],
+  "starts": [
+    [
+      "the last two",
+      2
+    ],
+    [
+      "we expected at",
+      2
+    ],
+    [
+      "a correct answer",
+      2
+    ],
+    [
+      "on the original",
+      2
+    ],
+    [
+      "we use the",
+      2
+    ]
+  ]
+}

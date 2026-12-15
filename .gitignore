@@ -10,7 +10,8 @@ venv/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# experiment outputs
+# downloaded question sets and experiment outputs
+data/
 runs/
 outputs/
 checkpoints/

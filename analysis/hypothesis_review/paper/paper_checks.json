@@ -1,0 +1,224 @@
+{
+  "pages": 8,
+  "numeric_checks": [
+    [
+      "e4_report.json",
+      "0.5B & 0.608 & 0.669 & 0.656 & $+0.048$\\\\"
+    ],
+    [
+      "e4_report.json",
+      "1.5B & 0.664 & 0.658 & 0.649 & $-0.014$\\\\"
+    ],
+    [
+      "e4_report.json",
+      "3B & 0.767 & 0.864 & 0.679 & $-0.088$\\\\"
+    ],
+    [
+      "greedy.csv",
+      "Verification & 67.0 & 72.5 & 50.8 & $16.2\\ [10.2,22.5]$ & $21.7\\ [16.3,26.9]$\\\\"
+    ],
+    [
+      "greedy.csv",
+      "13.9 to 18.5"
+    ],
+    [
+      "greedy.csv",
+      "16.9"
+    ],
+    [
+      "greedy.csv",
+      "[-0.8,33.6]"
+    ],
+    [
+      "greedy.csv",
+      "Two choices & 73.1 & 85.2 & 55.3 & $17.8\\ [8.3,26.9]$ & $29.9\\ [21.4,38.4]$\\\\"
+    ],
+    [
+      "greedy.csv",
+      "7.7 to 27.9"
+    ],
+    [
+      "greedy.csv",
+      "21.6"
+    ],
+    [
+      "greedy.csv",
+      "29.7 points"
+    ],
+    [
+      "error_rates.csv",
+      "Base & 9.5 & 1.0 & 10.7 & 8.3\\\\"
+    ],
+    [
+      "error_rates.csv",
+      "Vote & 98.9 & 44.2 & 44.7 & 98.5\\\\"
+    ],
+    [
+      "error_rates.csv",
+      "Gold & 72.0 & 6.2 & 7.5 & 41.0\\\\"
+    ],
+    [
+      "scale.csv",
+      "[-0.250,-0.029]"
+    ],
+    [
+      "scale.csv",
+      "-0.138"
+    ],
+    [
+      "scale.csv",
+      "[-0.140,0.052]"
+    ],
+    [
+      "scale.csv",
+      "-0.044"
+    ],
+    [
+      "unanimity.csv",
+      "38.0"
+    ],
+    [
+      "unanimity.csv",
+      "[26.5,49.3]"
+    ],
+    [
+      "unanimity.csv",
+      "-0.076"
+    ],
+    [
+      "unanimity.csv",
+      "[-0.184,0.031]"
+    ],
+    [
+      "contrasts.csv",
+      "[-1.9,54.3]"
+    ],
+    [
+      "contrasts.csv",
+      "26.2"
+    ],
+    [
+      "contrasts.csv",
+      "[23.0,29.4]"
+    ],
+    [
+      "contrasts.csv",
+      "[-5.2,5.0]"
+    ],
+    [
+      "contrasts.csv",
+      "-0.1"
+    ],
+    [
+      "partition.csv",
+      "10.54"
+    ],
+    [
+      "partition.csv",
+      "1.50"
+    ],
+    [
+      "partition.csv",
+      "[-2.52,5.38]"
+    ],
+    [
+      "figure_data.json",
+      "78.2\\%"
+    ],
+    [
+      "figure_data.json",
+      "98.2\\%"
+    ],
+    [
+      "figure_data.json",
+      "68.6\\%"
+    ],
+    [
+      "figure_data.json",
+      "7.7\\%"
+    ],
+    [
+      "figure_data.json",
+      "70.5\\%"
+    ],
+    [
+      "figure_data.json",
+      "50.7\\%"
+    ],
+    [
+      "figure_data.json",
+      "18, 6, 18, 3 and 18"
+    ],
+    [
+      "figure_data.json",
+      "hail on all eight attempts in three of five runs"
+    ],
+    [
+      "figure_data.json",
+      "In the other two runs it still chose wind every time"
+    ],
+    [
+      "post/t1_s0.per_question.json",
+      "every sample on these 25 questions was B"
+    ],
+    [
+      "health.csv",
+      "55.6\\%"
+    ],
+    [
+      "health.csv",
+      "41.0\\%"
+    ],
+    [
+      "health.csv",
+      "31.5\\%"
+    ],
+    [
+      "followup/summary.json",
+      "17.5 points"
+    ],
+    [
+      "followup/summary.json",
+      "$[11.2,23.8]$"
+    ],
+    [
+      "followup/summary.json",
+      "38.5 points"
+    ],
+    [
+      "followup/summary.json",
+      "$[19.4,57.6]$"
+    ],
+    [
+      "health.csv",
+      "one run always answered yes and three always answered no"
+    ],
+    [
+      "health.csv",
+      "Four two-choice and two four-choice runs also collapsed"
+    ],
+    [
+      "health.csv",
+      "None of the 15 \\textsc{Gold} runs reached the cutoff"
+    ],
+    [
+      "followup/summary.json",
+      "in all five pairs, by 17.5 points"
+    ],
+    [
+      "followup/controls.csv",
+      "68.3\\% accuracy"
+    ],
+    [
+      "followup/controls.csv",
+      "88.4\\% of questions"
+    ],
+    [
+      "greedy.csv",
+      "67.0\\% for \\textsc{Base}"
+    ]
+  ],
+  "tables": 4,
+  "figures": 3,
+  "citations": 9
+}

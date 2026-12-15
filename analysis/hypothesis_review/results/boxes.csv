@@ -1,0 +1,15 @@
+path,multiple,conflicting_readable_keys
+runs/arc_formats_rl_v1_ginkgo/arcyn-format-s0,3,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-format-s1,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s0,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s1,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s2,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s3,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s4,109,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-random-s0,1,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-random-s1,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s0,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s1,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s2,0,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s3,3,0
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s4,0,0

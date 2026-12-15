@@ -1,0 +1,253 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "data": "data/review_v1",
+ "output": "runs/all_tasks_v1",
+ "account": "csci_ga_3033_125-2026fa",
+ "partition": "c12m85-a100-1",
+ "common": {
+  "seed": 0,
+  "batch-q": 16,
+  "group": 8,
+  "micro": 4,
+  "lr": 0.0001,
+  "beta": 0.01,
+  "lora-r": 16,
+  "lora-alpha": 32,
+  "eval-batch": 64,
+  "eval-n": 0,
+  "ckpt-every": 4
+ },
+ "runs": [
+  {
+   "id": "gsm8k-zero",
+   "stage": "validate",
+   "cmd": "train",
+   "task": "gsm8k",
+   "reward": "zero",
+   "steps": 4,
+   "dev-n": 64,
+   "probe-every": 4,
+   "hours": 1
+  },
+  {
+   "id": "gsm8k-gold",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "gsm8k",
+   "reward": "gold",
+   "steps": 64,
+   "dev-n": 400,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "gsm8k-vote",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "gsm8k",
+   "reward": "vote",
+   "steps": 64,
+   "dev-n": 400,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "gsm8k-random",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "gsm8k",
+   "reward": "random",
+   "steps": 64,
+   "dev-n": 400,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "arc-gold",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "arc",
+   "reward": "gold",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "arc-vote",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "arc",
+   "reward": "vote",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "arc-random",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "arc",
+   "reward": "random",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "yesno-gold",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "yesno",
+   "reward": "gold",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "yesno-vote",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "yesno",
+   "reward": "vote",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "yesno-random",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "yesno",
+   "reward": "random",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "trivia-gold",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "trivia",
+   "reward": "gold",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "trivia-vote",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "trivia",
+   "reward": "vote",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "trivia-random",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "trivia",
+   "reward": "random",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "gsm8k-format",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "gsm8k",
+   "reward": "format",
+   "steps": 64,
+   "dev-n": 400,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "gsm8k-certainty",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "gsm8k",
+   "reward": "certainty",
+   "steps": 64,
+   "dev-n": 400,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "arc-format",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "arc",
+   "reward": "format",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "arc-certainty",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "arc",
+   "reward": "certainty",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "yesno-format",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "yesno",
+   "reward": "format",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "yesno-certainty",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "yesno",
+   "reward": "certainty",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "trivia-format",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "trivia",
+   "reward": "format",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  },
+  {
+   "id": "trivia-certainty",
+   "stage": "pilot",
+   "cmd": "train",
+   "task": "trivia",
+   "reward": "certainty",
+   "steps": 64,
+   "dev-n": 300,
+   "probe-every": 8,
+   "hours": 3
+  }
+ ]
+}

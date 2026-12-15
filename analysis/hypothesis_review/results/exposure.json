@@ -1,0 +1,54 @@
+{
+  "arcyn": {
+    "train_ids": [
+      "arcyn-train-CSZ20740"
+    ],
+    "eval_ids": [
+      "arcyn-test-CSZ_2009_8_CSZ20740"
+    ],
+    "train_exposure": [],
+    "dev_exposure": [
+      "arcyn-train-CSZ20740"
+    ],
+    "gold_minus_vote_top90": -5
+  },
+  "arc2": {
+    "train_ids": [
+      "arc2-train-CSZ20740"
+    ],
+    "eval_ids": [
+      "arc2-test-CSZ_2009_8_CSZ20740"
+    ],
+    "train_exposure": [],
+    "dev_exposure": [
+      "arc2-train-CSZ20740"
+    ],
+    "gold_minus_vote_top90": -4
+  },
+  "arc4": {
+    "train_ids": [
+      "arc4-train-CSZ20740"
+    ],
+    "eval_ids": [
+      "arc4-test-CSZ_2009_8_CSZ20740"
+    ],
+    "train_exposure": [],
+    "dev_exposure": [
+      "arc4-train-CSZ20740"
+    ],
+    "gold_minus_vote_top90": -2
+  },
+  "ckpt_pairs": 24,
+  "discordant_seeds": [
+    "0",
+    "2",
+    "4"
+  ],
+  "arc4_exact_paired_collapse_vs_yn": 0.25,
+  "local_step0": {
+    "greedy_ids": 200,
+    "sampled_ids": 100,
+    "complete_groups": 100
+  },
+  "zero_cost_gpu_hours": 0
+}

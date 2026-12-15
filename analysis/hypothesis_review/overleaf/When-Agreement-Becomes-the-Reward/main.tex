@@ -1,0 +1,33 @@
+\documentclass[letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\iclrfinalcopy
+\title{When Agreement Becomes the Reward}
+\author{Ayush Kokande\\New York University\\CSCI-GA 3033-125, Fall 2026}
+\hypersetup{pdftitle={When Agreement Becomes the Reward},pdfauthor={Ayush Kokande}}
+\begin{document}
+\maketitle
+\lhead{Reinforcement Learning with Foundation Models}
+\rhead{Course project}
+
+\begin{abstract}
+Can a language model learn to answer science questions by voting on its own responses?
+If so, we could use reinforcement learning even when no answer key is available.
+On math problems, researchers have improved accuracy by rewarding answers that match the model's own majority vote \citep{zuo2025}.
+With few choices, however, a model can earn that reward simply by picking the same option every time.
+We expected this shortcut to be common on yes-or-no questions and rare with four choices.
+We tested this prediction with Qwen2.5-1.5B-Instruct on science questions from the AI2 Reasoning Challenge (ARC).
+For each question, we asked the model to choose between two options, choose among four, or verify a proposed answer.
+In one set of runs, we rewarded responses that matched the model's most frequent answer to each question.
+In another, we used the answer key.
+Our preliminary results show that agreement helped predict which answers were correct before training.
+When we rewarded agreement, accuracy fell in every run on both binary tasks.
+The model picked the same option on every test question in most yes-or-no runs and even in some four-choice runs.
+\emph{[Results on self-certainty across model sizes and on grouping equivalent answers in TriviaQA.]}
+\emph{[When can a model's confidence guide its own training?]}
+\end{abstract}
+
+\input{study}
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "pages": 8,
+  "tables": 5,
+  "figures": 3,
+  "references": 16,
+  "zip_equal_render": true,
+  "after_abstract_equal_render": true,
+  "typesetter_warnings": 0,
+  "zip_sha256": "375c3a110deec8ee60fd9b5fc379779d155b8cd9193538cefc9f8bfc63ba0d91",
+  "page_hashes": [
+    "c07ffb89f1e7985ecd02ca9df7afa757fbcb786df47bd9e2d85b8afc26fd58ae",
+    "72e875e23890792545e83a46c70ea3642d8223ef96c5e77ac9c76bcff95f78ab",
+    "e45570e185e4f7ac4bc008446e2a93f9a8b511b73157dd69aaf0961b08c024bf",
+    "e31243518f118150abefd442fb3185f61c9a58603fe68adcd6c58781ec412b0c",
+    "f6e2910fac87d8753b699599d90416bbd5ee1ab4d298405649fd2013da07fefa",
+    "9a63dfb5543f87605ad36ed1b5836332af295987377d6a7a256c5257fbb056f5",
+    "0172bf884466b5ddb4d75769646e1313d09a0ddf9a58bb2b5331d72e63986f3e",
+    "aea3a62f2563040c58cdb131312038c71431515b235fd72711b35ca9f101f400"
+  ],
+  "gpu_hours": 0
+}

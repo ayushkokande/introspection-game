@@ -1,0 +1,332 @@
+{
+  "arc2-gold-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 16.27426528930664,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-gold-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.65885066986084,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-gold-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 11.98254108428955,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-gold-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.067285537719727,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-gold-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 16.20148468017578,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-vote-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 20.25399398803711,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-vote-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 16.762744903564453,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-vote-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 24.425317764282227,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-vote-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.749069213867188,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc2-vote-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 23.634944915771484,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-certainty-1.5b-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 19.83514976501465,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-certainty-1.5b-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 17.200773239135742,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-certainty-1.5b-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 26.47951889038086,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-certainty-1.5b-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 27.92926597595215,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-certainty-1.5b-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.6919527053833,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-certainty-3b-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 20.411840438842773,
+    "model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "arc4-certainty-3b-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 22.062898635864258,
+    "model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "arc4-certainty-3b-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 20.410888671875,
+    "model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "arc4-certainty-3b-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.097076416015625,
+    "model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "arc4-certainty-3b-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.809371948242188,
+    "model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "arc4-gold-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 15.92029094696045,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-gold-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.013888359069824,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-gold-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 5.971465110778809,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-gold-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 11.66346263885498,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-gold-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 17.91992950439453,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix2-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 20.166053771972656,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix2-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.591238021850586,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix2-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 17.36172103881836,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix4-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 27.109067916870117,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix4-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 17.347774505615234,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix4-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 17.574321746826172,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix4-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 20.258136749267578,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-mix4-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 19.380929946899414,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-vote-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 23.707883834838867,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-vote-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 22.201480865478516,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-vote-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 17.138397216796875,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-vote-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.557884216308594,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arc4-vote-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 16.269935607910156,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-format-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 9.09267807006836,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-format-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 12.129446029663086,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-format-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 10.59328842163086,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-format-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 11.7265043258667,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-format-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.673725128173828,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-gold-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.74098014831543,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-gold-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.166885375976562,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-gold-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 10.378172874450684,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-gold-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.299609184265137,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-gold-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.094880104064941,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-random-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 11.34501838684082,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-random-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 9.859130859375,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-vote-s0": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 18.708524703979492,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-vote-s1": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 14.935705184936523,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-vote-s2": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 13.58469295501709,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-vote-s3": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 15.659486770629883,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "arcyn-vote-s4": {
+    "device": "cpu",
+    "finite": true,
+    "max_logit_change": 12.83106517791748,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct"
+  }
+}

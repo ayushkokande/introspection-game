@@ -1,0 +1,68 @@
+path,task,model,data,seed,max_new_tokens,eval_n,eval_batch,reward,steps,batch_q,group,micro,lr,lora_r,lora_alpha,beta,ckpt_every,dev_n,probe_every,completed_steps,post_seed,ckpt,lora,torch
+runs/all_tasks_v1_cfa/pilot/gsm8k-format,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,format,64,16,8,4,0.0001,16,32.0,0.01,4,400,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_cfa/pilot/yesno-certainty,yesno,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,certainty,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_cfa/validate/gsm8k-zero,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,zero,4,16,8,4,0.0001,16,32.0,0.01,4,64,4,4,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_cfb/pilot/arc-certainty,arc,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,certainty,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_cfb/pilot/arc-format,arc,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,format,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_cfb/pilot/yesno-format,yesno,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,format,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_cfb/validate/gsm8k-zero,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,zero,4,16,8,4,0.0001,16,32.0,0.01,4,64,4,4,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_ginkgo/pilot/gsm8k-certainty,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,certainty,64,16,8,4,0.0001,16,32.0,0.01,4,400,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/gsm8k-format.moved-to-runpod,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,format,64,16,8,4,0.0001,16,32.0,0.01,4,400,8,0,not found,False,False,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/gsm8k-gold,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,gold,64,16,8,4,0.0001,16,32.0,0.01,4,400,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/gsm8k-random,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,random,64,16,8,4,0.0001,16,32.0,0.01,4,400,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/gsm8k-vote,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,vote,64,16,8,4,0.0001,16,32.0,0.01,4,400,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/trivia-certainty,trivia,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,certainty,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/trivia-format,trivia,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,format,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/pilot/trivia-random,trivia,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,random,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_ginkgo/validate/gsm8k-zero,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,zero,4,16,8,4,0.0001,16,32.0,0.01,4,64,4,4,not found,True,True,2.8.0.dev20250319+cu128
+runs/all_tasks_v1_runpod/pilot/arc-gold,arc,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,gold,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/arc-random,arc,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,random,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/arc-vote,arc,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,vote,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/trivia-gold,trivia,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,gold,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/trivia-vote,trivia,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,vote,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/yesno-gold,yesno,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,gold,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/yesno-random,yesno,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,random,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/pilot/yesno-vote,yesno,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,vote,64,16,8,4,0.0001,16,32.0,0.01,4,300,8,64,not found,True,True,2.8.0+cu128
+runs/all_tasks_v1_runpod/validate/gsm8k-zero,gsm8k,Qwen/Qwen2.5-1.5B-Instruct,data/review_v1,0,0,0,64,zero,4,16,8,4,0.0001,16,32.0,0.01,4,64,4,4,not found,True,True,2.8.0+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-gold-s0,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-gold-s1,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-gold-s2,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-gold-s3,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-gold-s4,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-vote-s0,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-vote-s1,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-vote-s2,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-vote-s3,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc2-vote-s4,arc2,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-gold-s0,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-gold-s1,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-gold-s2,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-gold-s3,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-gold-s4,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix2-s0,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix2-s1,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix2-s2,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix4-s0,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix4-s1,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix4-s2,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix4-s3,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-mix4-s4,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,mix,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-vote-s0,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-vote-s1,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-vote-s2,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-vote-s3,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arc4-vote-s4,arc4,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-format-s0,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,format,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-format-s1,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,format,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s0,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s1,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s2,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s3,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-gold-s4,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,gold,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-random-s0,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,random,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-random-s1,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,random,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s0,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,0,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s1,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,1,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,0,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s2,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,2,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,not found,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s3,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,3,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,not found,False,False,2.8.0.dev20250319+cu128
+runs/arc_formats_rl_v1_ginkgo/arcyn-vote-s4,arcyn,Qwen/Qwen2.5-1.5B-Instruct,data/arc_formats_v1,4,0,295,64,vote,32,16,8,4,0.0001,16,32.0,0.01,8,200,8,32,not found,False,False,2.8.0.dev20250319+cu128
